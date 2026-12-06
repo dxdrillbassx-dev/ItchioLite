@@ -1,4 +1,29 @@
-:root { --rust: #B7472A; --rust-light: #C9755F; --rust-dark: #893520; --chrome: #BFC4C7; --chrome-light: #CFD3D5; --chrome-dark: #8F9395; --graphite: #20252B; --graphite-light: #585C60; --graphite-dark: #181C20; --radius: 8px; --radius-xl: 12px; --font: 'Inter', system-ui, -apple-system, sans-serif; --hero-h: 320px; --hero-h-sm: 220px; --web-content-max: 1177px; }
+:root {
+  /* === ТЕМА «Ржавый хром» (по умолчанию) === */
+  --rust: #B7472A; --rust-light: #C9755F; --rust-dark: #893520;
+  --chrome: #BFC4C7; --chrome-light: #CFD3D5; --chrome-dark: #8F9395;
+  --graphite: #20252B; --graphite-light: #585C60; --graphite-dark: #181C20;
+  --radius: 8px; --radius-xl: 12px; --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --hero-h: 320px; --hero-h-sm: 220px; --web-content-max: 1177px;
+}
+
+/* === ТЕМА «Неон» — всё меняется ТОЛЬКО здесь, никакого css копать не надо === */
+
+html[data-theme="ice"] {
+  --rust: #528A9A; --rust-light: #7DA7B3; --rust-dark: #3E6874;
+  --chrome: #D9E7E8; --chrome-light: #E2EDEE; --chrome-dark: #A3ADAE;
+  --graphite: #25252B; --graphite-light: #5C5C60; --graphite-dark: #1C1C20;
+}
+
+/* Переключатель темы (настройки → Основные) */
+.settings-theme { margin: 0 0 18px; padding: 14px 16px; background: var(--graphite-dark); border: 1px solid color-mix(in srgb, var(--chrome-dark) 30%, transparent); border-radius: 10px; }
+.settings-theme-title { font-size: 0.9rem; font-weight: 600; color: var(--chrome); margin-bottom: 10px; }
+.theme-switch { display: flex; gap: 10px; flex-wrap: wrap; }
+.theme-btn { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--chrome-dark) 30%, transparent); background: var(--graphite); color: var(--chrome); cursor: pointer; font-family: inherit; font-size: 0.85rem; }
+.theme-btn:hover { border-color: var(--chrome-dark); }
+.theme-btn.active { border-color: var(--rust); }
+.theme-swatch { width: 44px; height: 26px; border-radius: 6px; display: inline-block; }
+.theme-swatch-ice { background: linear-gradient(135deg, #528A9A 0 33%, #25252B 33% 66%, #D9E7E8 66% 100%); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; font-family: var(--font); background: var(--graphite); color: var(--chrome); line-height: 1.5; }

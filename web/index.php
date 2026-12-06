@@ -137,7 +137,8 @@ if ($isAuthorized) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CATio</title>
   <link rel="icon" type="image/x-icon" href="logo.ico" />
-  <?php $assetVer = (string)max(@filemtime(__DIR__ . '/css/base.css') ?: 0, @filemtime(__DIR__ . '/css/game-library.css') ?: 0, @filemtime(__DIR__ . '/css/shell.css') ?: 0, @filemtime(__DIR__ . '/css/social.css') ?: 0, @filemtime(__DIR__ . '/css/game-extra.css') ?: 0, @filemtime(__DIR__ . '/css/cart-publish.css') ?: 0, @filemtime(__DIR__ . '/css/workshop-admin.css') ?: 0, @filemtime(__DIR__ . '/css/catio-fixes.css') ?: 0, @filemtime(__DIR__ . '/js/app.js') ?: 0, @filemtime(__DIR__ . '/js/game-actions.js') ?: 0, @filemtime(__DIR__ . '/js/game-comments.js') ?: 0, @filemtime(__DIR__ . '/js/admin-import.js') ?: 0, @filemtime(__DIR__ . '/js/gallery.js') ?: 0, @filemtime(__DIR__ . '/js/settings-ui.js') ?: 0, @filemtime(__DIR__ . '/js/publishers.js') ?: 0, @filemtime(__DIR__ . '/js/icons.js') ?: 0, @filemtime(__DIR__ . '/js/game-format.js') ?: 0, @filemtime(__DIR__ . '/js/user-ui.js') ?: 0, @filemtime(__DIR__ . '/js/catio-lazy.js') ?: 0, @filemtime(__DIR__ . '/js/profile.js') ?: 0, @filemtime(__DIR__ . '/css/admin-users.css') ?: 0, @filemtime(__DIR__ . '/partials/modals.php') ?: 0); ?>
+  <?php $assetVer = (string)max(@filemtime(__DIR__ . '/cssnew/base.css') ?: 0, @filemtime(__DIR__ . '/cssnew/game-library.css') ?: 0, @filemtime(__DIR__ . '/cssnew/shell.css') ?: 0, @filemtime(__DIR__ . '/cssnew/social.css') ?: 0, @filemtime(__DIR__ . '/cssnew/game-extra.css') ?: 0, @filemtime(__DIR__ . '/cssnew/cart-publish.css') ?: 0, @filemtime(__DIR__ . '/cssnew/workshop-admin.css') ?: 0, @filemtime(__DIR__ . '/cssnew/catio-fixes.css') ?: 0, @filemtime(__DIR__ . '/js/app.js') ?: 0, @filemtime(__DIR__ . '/js/game-actions.js') ?: 0, @filemtime(__DIR__ . '/js/game-comments.js') ?: 0, @filemtime(__DIR__ . '/js/admin-import.js') ?: 0, @filemtime(__DIR__ . '/js/gallery.js') ?: 0, @filemtime(__DIR__ . '/js/settings-ui.js') ?: 0, @filemtime(__DIR__ . '/js/publishers.js') ?: 0, @filemtime(__DIR__ . '/js/icons.js') ?: 0, @filemtime(__DIR__ . '/js/game-format.js') ?: 0, @filemtime(__DIR__ . '/js/user-ui.js') ?: 0, @filemtime(__DIR__ . '/js/catio-lazy.js') ?: 0, @filemtime(__DIR__ . '/js/profile.js') ?: 0, @filemtime(__DIR__ . '/cssnew/admin-users.css') ?: 0, @filemtime(__DIR__ . '/partials/modals.php') ?: 0); ?>
+  <script>try{var __t=localStorage.getItem('catio-theme');if(__t)document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
   <link rel="stylesheet" href="cssnew/base.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
   <link rel="stylesheet" href="cssnew/game-library.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
   <link rel="stylesheet" href="cssnew/shell.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
@@ -1019,6 +1020,35 @@ if ($isAuthorized) {
             <div class="settings-pane" id="settings-pane-general">
               <h2 class="settings-title">Основные</h2>
               <p class="settings-sub">Профиль и внешний вид</p>
+      <div class="settings-theme">
+        <div class="settings-theme-title">Тема оформления</div>
+        <div class="theme-switch">
+          <button type="button" class="theme-btn" data-theme="">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #B7472A 0 33%, #20252B 33% 66%, #BFC4C7 66% 100%);"></span>
+            Ржавый хром
+          </button>
+          <button type="button" class="theme-btn" data-theme="ice">
+            <span class="theme-swatch theme-swatch-ice"></span>
+            Лёд
+          </button>
+        </div>
+      </div>
+      <script>
+      (function(){
+        function applyTheme(th){
+          th = th || '';
+          if (th) { document.documentElement.setAttribute('data-theme', th); try{localStorage.setItem('catio-theme', th);}catch(e){} }
+          else { document.documentElement.removeAttribute('data-theme'); try{localStorage.removeItem('catio-theme');}catch(e){} }
+          document.querySelectorAll('.theme-btn').forEach(function(b){ b.classList.toggle('active', (b.dataset.theme || '') === th); });
+        }
+        window.catioApplyTheme = applyTheme;
+        document.querySelectorAll('.theme-btn').forEach(function(b){
+          b.addEventListener('click', function(){ applyTheme(b.dataset.theme); });
+        });
+        var cur = ''; try { cur = localStorage.getItem('catio-theme') || ''; } catch(e) {}
+        applyTheme(cur);
+      })();
+      </script>
 
               <div class="settings-profile-card" id="settings-profile-card">
                 <div class="settings-profile-card-banner" id="settings-profile-card-banner"<?php

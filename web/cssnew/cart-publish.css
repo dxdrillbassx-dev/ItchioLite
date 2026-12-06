@@ -1,5 +1,3 @@
-:root { --rust: #B7472A; --rust-light: #C9755F; --rust-dark: #893520; --chrome: #BFC4C7; --chrome-light: #CFD3D5; --chrome-dark: #8F9395; --graphite: #20252B; --graphite-light: #585C60; --graphite-dark: #181C20; }
-
 .head-cart { position: relative; width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; max-width: 36px !important; max-height: 36px !important; padding: 0 !important; margin: 0 !important; border-radius: 8px !important; border: 1px solid color-mix(in srgb, var(--chrome-dark) 30%, transparent) !important; background: color-mix(in srgb, var(--chrome) 4%, transparent); color: var(--chrome); display: inline-flex !important; align-items: center !important; justify-content: center !important; cursor: pointer; flex-shrink: 0 !important; box-sizing: border-box !important; line-height: 0 !important; transition: background .15s, border-color .15s, color .15s; }
 .head-cart svg { width: 18px !important; height: 18px !important; display: block !important; flex-shrink: 0; }
 .head-cart:hover { background: var(--rust); border-color: var(--rust); color: var(--chrome); }

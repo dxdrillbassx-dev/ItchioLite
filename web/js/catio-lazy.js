@@ -106,8 +106,8 @@
 
   window.ensurePublishStyles = function ensurePublishStyles() {
     const v = assetVer();
-    window.__catioLoadCss('css/cart-publish.css?v=' + v);
-    window.__catioLoadCss('css/workshop-admin.css?v=' + v);
+    window.__catioLoadCss('cssnew/cart-publish.css?v=' + v);
+    window.__catioLoadCss('cssnew/workshop-admin.css?v=' + v);
   };
 
   // Стили публикации/админки — не на каждом заходе в каталог
