@@ -50,13 +50,13 @@ const char* AUTH_URL      = "http://localhost/itch-steam-like/?view=auth&client=
 // Raw-строка с уникальным разделителем HTML: внутренние кавычки не ломают литерал.
 const char* ERROR_HTML = R"HTML(<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>
-body{margin:0;background:#12110e;color:#c7c0b8;font-family:'Segoe UI',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}
+body{margin:0;background:#20252B;color:#BFC4C7;font-family:'Segoe UI',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}
 .box{max-width:460px;padding:40px}
-.logo{width:84px;height:84px;margin:0 auto 24px;border-radius:20px;background:#ef5b2c;color:#12110e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2.4rem}
-h1{color:#ffffff;font-size:1.7rem;margin-bottom:10px;letter-spacing:-0.02em}
-.fun{color:#ef5b2c;font-weight:600;margin-bottom:14px}
-p{color:#8a837c;line-height:1.6;margin-bottom:8px}
-a{display:inline-block;margin-top:18px;padding:10px 26px;border-radius:999px;background:#ef5b2c;color:#12110e;font-weight:600;text-decoration:none;cursor:pointer}
+.logo{width:84px;height:84px;margin:0 auto 24px;border-radius:20px;background:#B7472A;color:#20252B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2.4rem}
+h1{color:#BFC4C7;font-size:1.7rem;margin-bottom:10px;letter-spacing:-0.02em}
+.fun{color:#B7472A;font-weight:600;margin-bottom:14px}
+p{color:#8F9395;line-height:1.6;margin-bottom:8px}
+a{display:inline-block;margin-top:18px;padding:10px 26px;border-radius:999px;background:#B7472A;color:#20252B;font-weight:600;text-decoration:none;cursor:pointer}
 a:hover{filter:brightness(1.1)}
 .hint{font-size:0.85rem;opacity:0.7;margin-top:14px}
 </style></head><body><div class="box">
@@ -188,14 +188,7 @@ const char* SELECT_LOCK_JS = R"JS((function(){
     clearSel();
   }, true);
 
-  document.addEventListener('contextmenu', function(e){
-    if (window.__catioDevOn) return;
-    if (isEditable(e.target)) return;
-    e.preventDefault();
-    e.stopPropagation();
-    return false;
-  }, true);
-
+  // ПКМ не блокируем: WebView2 показывает свое меню ("Просмотр кода страницы")
   document.addEventListener('keydown', function(e){
     if (window.__catioDevOn) return;
     var key = (e.key || '').toLowerCase();
@@ -285,19 +278,19 @@ const int MENU_IH = 44;           // пункты
 const int MENU_H = MENU_HH + MENU_BH + MENU_IH * 2;
 const int MENU_GAP = 10;          // top: calc(100% + 10px)
 
-const COLORREF COL_BG       = RGB(18, 17, 14);
-const COLORREF COL_TABROW   = RGB(26, 24, 20);
-const COLORREF COL_CARD     = RGB(34, 31, 26);   // --bg-card #221f1a
-const COLORREF COL_HOVER    = RGB(46, 42, 36);
-const COLORREF COL_BORDER   = RGB(46, 42, 36);   // --border #2e2a24 ~
-const COLORREF COL_ACCENT   = RGB(239, 91, 44);
-const COLORREF COL_TEXT     = RGB(160, 150, 140);
-const COLORREF COL_TEXT_BRT = RGB(255, 255, 255);
-const COLORREF COL_BODY     = RGB(199, 192, 184);
-const COLORREF COL_MUTED    = RGB(138, 131, 124);
-const COLORREF COL_URL      = RGB(120, 110, 100);
-const COLORREF COL_DISABLED = RGB(80, 75, 70);
-const COLORREF COL_CLOSE_HOVER = RGB(196, 43, 28); // красный ховер крестика, как в Windows
+const COLORREF COL_BG       = RGB(32, 37, 43);   // --graphite
+const COLORREF COL_TABROW   = RGB(24, 28, 32);   // --graphite-dark — тайтлбар (глубокая панель)
+const COLORREF COL_CARD     = RGB(88, 92, 96);   // --graphite-light — карточки / меню аватарки
+const COLORREF COL_HOVER    = RGB(76, 81, 85);   // chrome-dark 40% на графите — hover поверхностей
+const COLORREF COL_BORDER   = RGB(60, 64, 67);   // chrome-dark 30% — рамки / разделители
+const COLORREF COL_ACCENT   = RGB(183, 71, 42);  // --rust
+const COLORREF COL_TEXT     = RGB(143, 147, 149); // --chrome-dark — тусклый текст/иконки
+const COLORREF COL_TEXT_BRT = RGB(191, 196, 199); // --text
+const COLORREF COL_BODY     = RGB(191, 196, 199);
+const COLORREF COL_MUTED    = RGB(143, 147, 149); // --chrome-dark
+const COLORREF COL_URL      = RGB(143, 147, 149); // --chrome-dark
+const COLORREF COL_DISABLED = RGB(88, 92, 96);   // --graphite-light — выключенное
+const COLORREF COL_CLOSE_HOVER = RGB(137, 53, 32); // --rust-dark // красный ховер крестика, как в Windows
 
 enum {
     ID_BACK = 1, ID_FORWARD, ID_REFRESH,
@@ -388,7 +381,7 @@ LRESULT CALLBACK AuxWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         HBRUSH bg = CreateSolidBrush(COL_TABROW); RECT topR={0,0,rc.right,TOP_HEIGHT}; FillRect(hdc,&topR,bg); DeleteObject(bg);
         HBRUSH body = CreateSolidBrush(COL_BG); RECT bodyR={0,TOP_HEIGHT,rc.right,rc.bottom}; FillRect(hdc,&bodyR,body); DeleteObject(body);
         // заметный разделитель titlebar / web-контент
-        HPEN pen = CreatePen(PS_SOLID,1,RGB(61,56,48)); HPEN op=(HPEN)SelectObject(hdc,pen);
+        HPEN pen = CreatePen(PS_SOLID,1,RGB(60,64,67)); HPEN op=(HPEN)SelectObject(hdc,pen);
         MoveToEx(hdc,0,TOP_HEIGHT-1,nullptr); LineTo(hdc,rc.right,TOP_HEIGHT-1); SelectObject(hdc,op); DeleteObject(pen);
         int logoY=(TOP_HEIGHT-STRIP_LOGO)/2, logoX=STRIP_MARGIN;
         if (g_hLogo) { DrawIconEx(hdc,logoX,logoY,g_hLogo,STRIP_LOGO,STRIP_LOGO,0,nullptr,DI_NORMAL); logoX+=STRIP_LOGO+8; }
@@ -955,7 +948,7 @@ void checkServerAsync(const std::string& urlOnOk) {
 void layoutWebview() {
     if (!g_hWnd || !g_webview) return;
     RECT rc; GetClientRect(g_hWnd, &rc);
-    int top = g_coverMode ? 0 : TOP_HEIGHT;
+    int top = TOP_HEIGHT; // панель с кнопками окна рисуется всегда
     HWND child = FindWindowExW(g_hWnd, nullptr, nullptr, nullptr);
     while (child) {
         SetWindowPos(child, nullptr, 0, top,
@@ -1163,7 +1156,7 @@ void showAuthToast() {
     HDC mem = CreateCompatibleDC(screen);
     HGDIOBJ old = SelectObject(mem, bmp);
 
-    HBRUSH bg = CreateSolidBrush(RGB(26, 24, 20));
+    HBRUSH bg = CreateSolidBrush(RGB(24, 28, 32));
     RECT r{0, 0, W, H};
     FillRect(mem, &r, bg);
     DeleteObject(bg);
@@ -1456,12 +1449,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         break;
 
     case WM_PAINT: {
-        if (g_coverMode) { // вебвью на весь экран — панель рисовать не нужно
-            PAINTSTRUCT ps;
-            BeginPaint(hWnd, &ps);
-            EndPaint(hWnd, &ps);
-            break;
-        }
         PAINTSTRUCT ps;
         HDC hdc = BeginPaint(hWnd, &ps);
         RECT rc; GetClientRect(hWnd, &rc);
@@ -1482,7 +1469,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
         // заметный разделитель titlebar / web-контент на всю ширину
         {
-            HPEN pen = CreatePen(PS_SOLID, 1, RGB(61, 56, 48));
+            HPEN pen = CreatePen(PS_SOLID, 1, RGB(60, 64, 67));
             HPEN op = (HPEN)SelectObject(hdc, pen);
             MoveToEx(hdc, 0, TOP_HEIGHT - 1, nullptr);
             LineTo(hdc, rc.right, TOP_HEIGHT - 1);

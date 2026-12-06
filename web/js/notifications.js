@@ -312,7 +312,7 @@ function openDrawCanvas() {
   const canvas = $('#chat-draw-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#0e0d0b';
+    ctx.fillStyle = 'var(--graphite)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 }
@@ -335,7 +335,7 @@ function initDrawCanvas() {
   const move = (e) => {
     if (!drawing) return;
     const p = pos(e);
-    ctx.strokeStyle = $('#chat-draw-color')?.value || '#ef5b2c';
+    ctx.strokeStyle = $('#chat-draw-color')?.value || 'var(--rust)';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.lineTo(p.x, p.y);
@@ -352,7 +352,7 @@ function initDrawCanvas() {
 
   $('#chat-draw-close')?.addEventListener('click', () => $('#chat-draw-overlay')?.classList.add('hidden'));
   $('#chat-draw-clear')?.addEventListener('click', () => {
-    ctx.fillStyle = '#0e0d0b';
+    ctx.fillStyle = 'var(--graphite)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   });
   $('#chat-draw-send')?.addEventListener('click', async () => {

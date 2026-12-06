@@ -290,7 +290,7 @@
         } catch (e) {}
       } else {
         const badge = document.createElement('div');
-        badge.style.cssText = 'width:52px;height:52px;border-radius:8px;background:rgba(239,91,44,0.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#ef5b2c;flex-shrink:0';
+        badge.style.cssText = 'width:52px;height:52px;border-radius:8px;background:color-mix(in srgb, var(--rust) 15%, transparent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--rust);flex-shrink:0';
         badge.textContent = (f.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4);
         card.appendChild(badge);
       }

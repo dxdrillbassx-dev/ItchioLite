@@ -41,8 +41,8 @@ function applyUserAvatarEl(el, user) {
     el.textContent = '';
   } else {
     el.style.backgroundImage = 'none';
-    el.style.backgroundColor = user.avatar_color || '#ef5b2c';
-    el.style.background = user.avatar_color || '#ef5b2c';
+    el.style.backgroundColor = user.avatar_color || 'var(--rust)';
+    el.style.background = user.avatar_color || 'var(--rust)';
     el.textContent = (user.avatar || (user.username || '?').slice(0, 1)).toUpperCase();
   }
 }

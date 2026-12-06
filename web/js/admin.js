@@ -909,7 +909,7 @@ function applyGamePackToSubmitForm(data) {
       prevBox.style.gap = '6px';
       prevBox.innerHTML = shotUrls.slice(0, 12).map(u => {
         const src = (u.startsWith('http') || u.startsWith('uploads/') || u.startsWith('/')) ? u : u;
-        return '<div class="pub-shot-item" title="' + escapeHtml(src) + '" style="background-image:url(\'' + String(src).replace(/'/g, '%27') + '\');background-size:cover;background-position:center;width:72px;height:48px;border-radius:6px;display:inline-block;border:1px solid rgba(255,255,255,0.12)"></div>';
+        return '<div class="pub-shot-item" title="' + escapeHtml(src) + '" style="background-image:url(\'' + String(src).replace(/'/g, '%27') + '\');background-size:cover;background-position:center;width:72px;height:48px;border-radius:6px;display:inline-block;border:1px solid color-mix(in srgb, var(--chrome) 12%, transparent)"></div>';
       }).join('');
     }
     console.log('[import] screenshots', shotUrls.length, shotUrls);
@@ -1061,7 +1061,7 @@ function fillAdminUserModal(u) {
   setVal('#admin-user-role', u.role || 'user');
   setVal('#admin-user-balance', u.balance ?? 0);
   setVal('#admin-user-karma', u.karma ?? 0);
-  setVal('#admin-user-color', u.avatar_color || '#ef5b2c');
+  setVal('#admin-user-color', u.avatar_color || '#B7472A');
   setVal('#admin-user-ban-reason', u.ban_reason || '');
   setVal('#admin-user-id-view', id);
   setVal('#admin-user-email', u.email || '—');
@@ -1082,7 +1082,7 @@ function fillAdminUserModal(u) {
       av.textContent = '';
     } else {
       av.style.backgroundImage = '';
-      av.style.backgroundColor = u.avatar_color || '#ef5b2c';
+      av.style.backgroundColor = u.avatar_color || 'var(--rust)';
       av.textContent = (u.avatar || (u.username || '?').slice(0, 1)).toUpperCase();
     }
   }
@@ -1143,7 +1143,7 @@ function initAdminUserModal() {
         role: $('#admin-user-role')?.value || 'user',
         balance: +($('#admin-user-balance')?.value || 0),
         karma: +($('#admin-user-karma')?.value || 0),
-        avatar_color: $('#admin-user-color')?.value || '#ef5b2c',
+        avatar_color: $('#admin-user-color')?.value || '#B7472A',
       });
       if (!res.ok) throw new Error(res.error || 'Ошибка');
       // медиа
@@ -1260,8 +1260,8 @@ function applyUserAvatarEl(el, user) {
     el.textContent = '';
   } else {
     el.style.backgroundImage = 'none';
-    el.style.backgroundColor = user.avatar_color || '#ef5b2c';
-    el.style.background = user.avatar_color || '#ef5b2c';
+    el.style.backgroundColor = user.avatar_color || 'var(--rust)';
+    el.style.background = user.avatar_color || 'var(--rust)';
     el.textContent = (user.avatar || (user.username || '?').slice(0, 1)).toUpperCase();
   }
 }

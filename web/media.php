@@ -134,7 +134,7 @@ if (!$game) {
 }
 
 if (!$game) {
-    $game = ['title' => 'CATio', 'genre' => '', 'category' => 'game', 'cover_emoji' => '🐈', 'cover_color' => '#ef5b2c'];
+    $game = ['title' => 'CATio', 'genre' => '', 'category' => 'game', 'cover_emoji' => '🐈', 'cover_color' => 'var(--rust)'];
 }
 
 // ---------- цветовые утилиты ----------
@@ -173,7 +173,7 @@ function esc(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_XML1, 'UTF-8');
 }
 
-$color = $game['cover_color'] ?: '#ef5b2c';
+$color = $game['cover_color'] ?: 'var(--rust)';
 $title = $game['title'];
 $emoji = $game['cover_emoji'] ?: '🎮';
 
@@ -231,9 +231,9 @@ function renderCover(string $title, string $emoji, string $color, string $genre,
   <?= $stripes ?>
   <?= $blocks ?>
   <text x="320" y="205" font-size="120" text-anchor="middle" font-family="'Segoe UI Emoji','Noto Color Emoji',sans-serif"><?= esc($emoji) ?></text>
-  <rect x="20" y="20" rx="8" width="<?= 24 + mb_strlen($badge) * 9 ?>" height="26" fill="#12110e" opacity="0.75"/>
-  <text x="32" y="38" font-size="13" font-weight="700" letter-spacing="1.5" fill="#f0ebe3" font-family="Inter,system-ui,sans-serif"><?= esc($badge) ?></text>
-  <text x="24" y="330" font-size="30" font-weight="800" fill="#ffffff" font-family="Inter,system-ui,sans-serif" style="paint-order:stroke" stroke="#12110e" stroke-width="6"><?= esc($title) ?></text>
+  <rect x="20" y="20" rx="8" width="<?= 24 + mb_strlen($badge) * 9 ?>" height="26" fill="var(--graphite)" opacity="0.75"/>
+  <text x="32" y="38" font-size="13" font-weight="700" letter-spacing="1.5" fill="var(--chrome)" font-family="Inter,system-ui,sans-serif"><?= esc($badge) ?></text>
+  <text x="24" y="330" font-size="30" font-weight="800" fill="var(--chrome)" font-family="Inter,system-ui,sans-serif" style="paint-order:stroke" stroke="var(--graphite)" stroke-width="6"><?= esc($title) ?></text>
 </svg>
 <?php
 }
@@ -245,7 +245,7 @@ function renderShot(string $title, string $color, int $id, int $i): void {
     $rand = mulberry32(crc32('shot' . $id . ':' . $i));
 
     $sky1 = shade($color, 0.30);
-    $sky2 = mix(shade($color, 0.10), '#12110e', 0.4);
+    $sky2 = mix(shade($color, 0.10), 'var(--graphite)', 0.4);
     $hillFar  = shade($color, 0.32);
     $hillNear = shade($color, 0.22);
     $ground   = shade($color, 0.14);
@@ -258,12 +258,12 @@ function renderShot(string $title, string $color, int $id, int $i): void {
         $y = (int)($rand() * 260);
         $r = 1 + (int)($rand() * 2);
         $op = 0.25 + $rand() * 0.6;
-        $stars .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . $r . '" fill="#f0ebe3" opacity="' . round($op, 2) . '"/>';
+        $stars .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . $r . '" fill="var(--chrome)" opacity="' . round($op, 2) . '"/>';
     }
 
     // луна
     $moonX = 120 + (int)($rand() * 700);
-    $moon = '<circle cx="' . $moonX . '" cy="90" r="34" fill="#f0ebe3" opacity="0.9"/>'
+    $moon = '<circle cx="' . $moonX . '" cy="90" r="34" fill="var(--chrome)" opacity="0.9"/>'
           . '<circle cx="' . ($moonX + 14) . '" cy="82" r="30" fill="' . esc($sky1) . '" opacity="0.55"/>';
 
     // дальние холмы
@@ -320,7 +320,7 @@ function renderShot(string $title, string $color, int $id, int $i): void {
   <?= $trees ?>
   <?= $lights ?>
   <rect x="0" y="480" width="960" height="4" fill="<?= esc($accent) ?>" opacity="0.5"/>
-  <text x="944" y="524" font-size="14" text-anchor="end" fill="#f0ebe3" opacity="0.55" font-family="Inter,system-ui,sans-serif">CATio · <?= esc($title) ?> · <?= $i ?></text>
+  <text x="944" y="524" font-size="14" text-anchor="end" fill="var(--chrome)" opacity="0.55" font-family="Inter,system-ui,sans-serif">CATio · <?= esc($title) ?> · <?= $i ?></text>
 </svg>
 <?php
 }

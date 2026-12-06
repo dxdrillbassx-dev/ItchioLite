@@ -1,3 +1,44 @@
+:root{
+  --rust:#B7472A; --rust-light:#C9755F; --rust-dark:#893520;
+  --chrome:#BFC4C7; --chrome-light:#CFD3D5; --chrome-dark:#8F9395;
+  --graphite:#20252B; --graphite-light:#585C60; --graphite-dark:#181C20;
+
+  /* === СЛОИ — чтобы ничего не сливалось ===
+     страница: --graphite | глубокие панели/оверлеи: --graphite-dark
+     карточки: --graphite-light | текст: --chrome (приглушённый --chrome-dark)
+     акценты/кнопки: --rust (hover --rust-light) | hover поверхностей: --chrome-dark */
+  --bg: var(--graphite);
+  --bg-elevated: var(--graphite-dark);
+  --bg-card: var(--graphite-light);
+  --bg-hover: color-mix(in srgb, var(--chrome-dark) 25%, transparent);
+  --border: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --line: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --overlay: color-mix(in srgb, var(--graphite-dark) 70%, transparent);
+  --shadow: 0 8px 24px color-mix(in srgb, var(--graphite-dark) 60%, transparent);
+  --text: var(--chrome);
+  --text-bright: var(--chrome);
+  --text-muted: var(--chrome-dark);
+  --ink: var(--graphite);
+  --accent: var(--rust);
+  --accent-hover: var(--rust-light);
+  --price: var(--rust);
+  --cream: var(--chrome);
+  --ember: var(--rust);
+  --topbar-bg: var(--graphite-dark);
+  --sidebar-bg: var(--graphite-dark);
+  --radius: 8px;
+  --radius-xl: 12px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --hero-h: 320px;
+  --hero-h-sm: 220px;
+  --web-content-max: 1177px;
+}
+
+/* ==========================================================
+   ПАЛИТРА CATio — 9 цветов. Менять ТОЛЬКО здесь.
+   Все остальные цвета программы — производные var(--...)
+   ========================================================== */
+
 /* ============================================================
    CATio — единые action-кнопки (полная карта классов)
    Форма одна; отличаются цвет заливки + читаемый бордер.
@@ -13,19 +54,19 @@
   --c-btn-gap: 8px;
   --c-btn-font: 0.85rem;
   --c-btn-weight: 600;
-  --c-btn-border: rgba(255, 255, 255, 0.12);
-  --c-btn-border-hover: rgba(255, 255, 255, 0.2);
-  --c-btn-border-on-fill: rgba(0, 0, 0, 0.28);
-  --c-btn-border-on-fill-hover: rgba(0, 0, 0, 0.38);
-  --c-btn-orange: var(--accent, #ef5b2c);
-  --c-btn-orange-hover: var(--accent-hover, #ff6b3c);
-  --c-btn-danger-soft: rgba(194, 59, 46, 0.2);
-  --c-btn-danger-border: rgba(194, 59, 46, 0.45);
-  --c-btn-danger-text: #ffb4aa;
-  --c-btn-ghost-bg: rgba(255, 255, 255, 0.06);
-  --c-btn-ghost-text: rgba(255, 255, 255, 0.92);
-  --c-btn-white-bg: rgba(232, 228, 220, 0.95);
-  --c-btn-white-text: #1a1814;
+  --c-btn-border: color-mix(in srgb, var(--chrome) 12%, transparent);
+  --c-btn-border-hover: color-mix(in srgb, var(--chrome) 20%, transparent);
+  --c-btn-border-on-fill: color-mix(in srgb, var(--graphite) 28%, transparent);
+  --c-btn-border-on-fill-hover: color-mix(in srgb, var(--graphite) 38%, transparent);
+  --c-btn-orange: var(--accent, var(--rust));
+  --c-btn-orange-hover: var(--accent-hover, var(--rust-light));
+  --c-btn-danger-soft: color-mix(in srgb, var(--rust) 20%, transparent);
+  --c-btn-danger-border: color-mix(in srgb, var(--rust) 45%, transparent);
+  --c-btn-danger-text: var(--rust-light);
+  --c-btn-ghost-bg: color-mix(in srgb, var(--chrome) 6%, transparent);
+  --c-btn-ghost-text: color-mix(in srgb, var(--chrome) 92%, transparent);
+  --c-btn-white-bg: color-mix(in srgb, var(--chrome) 95%, transparent);
+  --c-btn-white-text: var(--graphite);
 }
 
 /* ========== БАЗА (все action-кнопки) ========== */
@@ -186,9 +227,9 @@ button:disabled {
 .filter-clear-btn:hover,
 #pub-page-actions .hp-btn-edit:hover,
 #submit-form-modal .submit-modal-foot .hp-btn-edit:hover {
-  background: rgba(255, 255, 255, 0.12) !important;
+  background: color-mix(in srgb, var(--chrome) 12%, transparent) !important;
   border-color: var(--c-btn-border-hover) !important;
-  color: #fff !important;
+  color: var(--chrome) !important;
   filter: none !important;
 }
 
@@ -198,9 +239,9 @@ button:disabled {
 #ws-toolbar .ws-tab-btn.active,
 #wsg-toolbar .ws-tab-btn.active,
 .ws-tab-btn.active {
-  background: rgba(255, 255, 255, 0.14) !important;
+  background: color-mix(in srgb, var(--chrome) 14%, transparent) !important;
   border-color: var(--c-btn-border-hover) !important;
-  color: #fff !important;
+  color: var(--chrome) !important;
 }
 
 /* ========== 2) ОРАНЖЕВАЯ ========== */
@@ -232,7 +273,7 @@ button:disabled {
 #app-confirm-modal .hp-btn-edit.hp-btn-primary {
   background: var(--c-btn-orange) !important;
   border-color: var(--c-btn-border-on-fill) !important;
-  color: #12110e !important;
+  color: var(--graphite) !important;
   font-weight: 700 !important;
 }
 
@@ -261,23 +302,23 @@ button:disabled {
 #app-confirm-modal .auth-submit:hover {
   background: var(--c-btn-orange-hover) !important;
   border-color: var(--c-btn-border-on-fill-hover) !important;
-  color: #12110e !important;
+  color: var(--graphite) !important;
   filter: none !important;
 }
 
 .btn-get.owned,
 .btn-get-sm.owned,
 .btn-buy.owned {
-  background: #3e7d4e !important;
+  background: var(--chrome-dark) !important;
   border-color: var(--c-btn-border-on-fill) !important;
-  color: #fff !important;
+  color: var(--chrome) !important;
 }
 .btn-get.owned:hover,
 .btn-get-sm.owned:hover,
 .btn-buy.owned:hover {
-  background: #4a915c !important;
+  background: var(--chrome-dark) !important;
   border-color: var(--c-btn-border-on-fill-hover) !important;
-  color: #fff !important;
+  color: var(--chrome) !important;
 }
 
 /* ========== 3) БЕЛАЯ ========== */
@@ -297,7 +338,7 @@ button:disabled {
 #hp-add-friend:hover,
 .hp-btn-subscribe:hover,
 #pub-page-actions .hp-btn-subscribe:hover {
-  background: #fff !important;
+  background: var(--chrome) !important;
   border-color: var(--c-btn-border-on-fill-hover) !important;
   color: var(--c-btn-white-text) !important;
 }
@@ -343,9 +384,9 @@ button:disabled {
 .admin-act-btn.is-reject:hover,
 #pub-page-actions .hp-btn-danger:hover,
 #ws-mod-view-modal .hp-btn-danger:hover {
-  background: rgba(194, 59, 46, 0.34) !important;
-  border-color: rgba(220, 80, 65, 0.55) !important;
-  color: #ffd0c8 !important;
+  background: color-mix(in srgb, var(--rust) 34%, transparent) !important;
+  border-color: color-mix(in srgb, var(--rust) 55%, transparent) !important;
+  color: var(--chrome) !important;
   filter: none !important;
 }
 
@@ -405,9 +446,9 @@ button:disabled {
 .gp-bar-btn.gp-install-btn,
 #game-page .gp-bar-btn.primary,
 #view-game .gp-bar-btn.primary {
-  background: var(--c-btn-white-bg, rgba(232, 228, 220, 0.95)) !important;
-  border: 1px solid var(--c-btn-border-on-fill, rgba(0, 0, 0, 0.28)) !important;
-  color: var(--c-btn-white-text, #1a1814) !important;
+  background: var(--c-btn-white-bg, color-mix(in srgb, var(--chrome) 95%, transparent)) !important;
+  border: 1px solid var(--c-btn-border-on-fill, color-mix(in srgb, var(--graphite) 28%, transparent)) !important;
+  color: var(--c-btn-white-text, var(--graphite)) !important;
   font-weight: 700 !important;
   min-height: 36px !important;
   border-radius: 10px !important;
@@ -417,28 +458,28 @@ button:disabled {
 .gp-bar-btn.primary:hover,
 .gp-bar-btn.gp-play-btn:hover,
 .gp-bar-btn.gp-install-btn:hover {
-  background: #fff !important;
-  border-color: var(--c-btn-border-on-fill-hover, rgba(0, 0, 0, 0.38)) !important;
-  color: #1a1814 !important;
+  background: var(--chrome) !important;
+  border-color: var(--c-btn-border-on-fill-hover, color-mix(in srgb, var(--graphite) 38%, transparent)) !important;
+  color: var(--graphite) !important;
 }
 .gp-bar-btn:not(.primary) {
   /* вторичные в баре (настройки и т.п.) — ghost */
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  color: rgba(255, 255, 255, 0.92) !important;
+  background: color-mix(in srgb, var(--chrome) 6%, transparent) !important;
+  border-color: color-mix(in srgb, var(--chrome) 12%, transparent) !important;
+  color: color-mix(in srgb, var(--chrome) 92%, transparent) !important;
   font-weight: 600 !important;
 }
 .gp-bar-btn:not(.primary):hover {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  color: #fff !important;
+  background: color-mix(in srgb, var(--chrome) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--chrome) 20%, transparent) !important;
+  color: var(--chrome) !important;
 }
 /* но primary / play / install остаются белыми — выше по специфичности за счёт .primary */
 .gp-bar-btn.primary:not(:hover),
 .gp-bar-btn.gp-play-btn:not(:hover),
 .gp-bar-btn.gp-install-btn:not(:hover) {
-  background: rgba(232, 228, 220, 0.95) !important;
-  color: #1a1814 !important;
+  background: color-mix(in srgb, var(--chrome) 95%, transparent) !important;
+  color: var(--graphite) !important;
 }
 
 /* ============================================================
@@ -455,8 +496,8 @@ button:disabled {
 .pub-nav-btn:hover,
 .side-nav .nav-btn:hover,
 nav.side-nav .nav-btn:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
-  color: var(--text-bright, #f5f2eb) !important;
+  background: color-mix(in srgb, var(--chrome) 6%, transparent) !important;
+  color: var(--text-bright, var(--chrome)) !important;
 }
 
 /* выбранный раздел */
@@ -469,8 +510,8 @@ nav.side-nav .nav-btn:hover {
 .pub-nav-btn.active,
 .side-nav .nav-btn.active,
 nav.side-nav .nav-btn.active {
-  background: rgba(239, 91, 44, 0.14) !important;
-  color: #ffb08a !important;
+  background: color-mix(in srgb, var(--rust) 14%, transparent) !important;
+  color: var(--rust-light) !important;
 }
 
 /* hover на уже выбранном — чуть ярче оранжевый */
@@ -483,8 +524,8 @@ nav.side-nav .nav-btn.active {
 .pub-nav-btn.active:hover,
 .side-nav .nav-btn.active:hover,
 nav.side-nav .nav-btn.active:hover {
-  background: rgba(239, 91, 44, 0.22) !important;
-  color: #ffc4a8 !important;
+  background: color-mix(in srgb, var(--rust) 22%, transparent) !important;
+  color: var(--rust-light) !important;
 }
 
 /* иконка (svg) у выбранного — оранжевая */
@@ -497,8 +538,8 @@ nav.side-nav .nav-btn.active:hover {
 .pub-nav-btn.active svg,
 .side-nav .nav-btn.active svg,
 nav.side-nav .nav-btn.active svg {
-  color: #ef5b2c !important;
-  stroke: #ef5b2c !important;
+  color: var(--rust) !important;
+  stroke: var(--rust) !important;
   fill: none !important;
   opacity: 1 !important;
 }
@@ -507,18 +548,18 @@ nav.side-nav .nav-btn.active svg {
 .sgdb-nav-btn.active svg *,
 .pub-nav-btn.active svg *,
 .side-nav .nav-btn.active svg * {
-  stroke: #ef5b2c !important;
+  stroke: var(--rust) !important;
 }
 
 /* иконка при hover на выбранном */
 .settings-nav-btn.active:hover svg,
 .sgdb-nav-btn.active:hover svg,
 .side-nav .nav-btn.active:hover svg {
-  color: #ff6b3c !important;
-  stroke: #ff6b3c !important;
+  color: var(--rust-light) !important;
+  stroke: var(--rust-light) !important;
 }
 .settings-nav-btn.active:hover svg *,
 .sgdb-nav-btn.active:hover svg *,
 .side-nav .nav-btn.active:hover svg * {
-  stroke: #ff6b3c !important;
+  stroke: var(--rust-light) !important;
 }

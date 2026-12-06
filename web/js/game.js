@@ -733,10 +733,10 @@ function renderCommentsThreaded(comments, viewer, gameId) {
   const renderOne = (c, depth) => {
     const hasCustomAv = !!c.avatar_url;
     const letter = (c.avatar || (c.username || '?').slice(0, 1) || '?').toString().slice(0, 1).toUpperCase();
-    const avColor = c.avatar_color || '#ef5b2c';
+    const avColor = c.avatar_color || '#B7472A';
     const avStyle = hasCustomAv
       ? `background-image:url('${escapeHtml(c.avatar_url)}');background-size:cover;background-position:center;`
-      : `background:${escapeHtml(avColor)};color:#12110e;`;
+      : `background:${escapeHtml(avColor)};color:var(--graphite);`;
     const kids = byParent[c.id] || [];
     const rating = (c.rating != null && c.rating !== '') ? c.rating : ((c.user_rating != null && c.user_rating !== '') ? c.user_rating : null);
     const playH = (c.playtime_hours != null && c.playtime_hours !== '')
@@ -748,7 +748,7 @@ function renderCommentsThreaded(comments, viewer, gameId) {
     // всегда фон шапки: картинка или цвет оформления
     const bannerStyle = banner
       ? `background-image:url('${escapeHtml(banner)}');background-size:cover;background-position:center;`
-      : `background: linear-gradient(135deg, ${escapeHtml(avColor)}55 0%, ${escapeHtml(avColor)}22 50%, rgba(18,17,14,0.9) 100%); border: 1px solid ${escapeHtml(avColor)}44;`;
+      : `background: linear-gradient(135deg, ${escapeHtml(avColor)}55 0%, ${escapeHtml(avColor)}22 50%, color-mix(in srgb, var(--graphite) 90%, transparent) 100%); border: 1px solid ${escapeHtml(avColor)}44;`;
     const showBanner = true;
     const isMine = uid && +c.user_id === uid;
     const isRoot = !(c.parent_id > 0);

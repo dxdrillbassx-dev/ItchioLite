@@ -1,3 +1,44 @@
+:root{
+  --rust:#B7472A; --rust-light:#C9755F; --rust-dark:#893520;
+  --chrome:#BFC4C7; --chrome-light:#CFD3D5; --chrome-dark:#8F9395;
+  --graphite:#20252B; --graphite-light:#585C60; --graphite-dark:#181C20;
+
+  /* === СЛОИ — чтобы ничего не сливалось ===
+     страница: --graphite | глубокие панели/оверлеи: --graphite-dark
+     карточки: --graphite-light | текст: --chrome (приглушённый --chrome-dark)
+     акценты/кнопки: --rust (hover --rust-light) | hover поверхностей: --chrome-dark */
+  --bg: var(--graphite);
+  --bg-elevated: var(--graphite-dark);
+  --bg-card: var(--graphite-light);
+  --bg-hover: color-mix(in srgb, var(--chrome-dark) 25%, transparent);
+  --border: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --line: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --overlay: color-mix(in srgb, var(--graphite-dark) 70%, transparent);
+  --shadow: 0 8px 24px color-mix(in srgb, var(--graphite-dark) 60%, transparent);
+  --text: var(--chrome);
+  --text-bright: var(--chrome);
+  --text-muted: var(--chrome-dark);
+  --ink: var(--graphite);
+  --accent: var(--rust);
+  --accent-hover: var(--rust-light);
+  --price: var(--rust);
+  --cream: var(--chrome);
+  --ember: var(--rust);
+  --topbar-bg: var(--graphite-dark);
+  --sidebar-bg: var(--graphite-dark);
+  --radius: 8px;
+  --radius-xl: 12px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --hero-h: 320px;
+  --hero-h-sm: 220px;
+  --web-content-max: 1177px;
+}
+
+/* ==========================================================
+   ПАЛИТРА CATio — 9 цветов. Менять ТОЛЬКО здесь.
+   Все остальные цвета программы — производные var(--...)
+   ========================================================== */
+
 /* Fallback: if only style.css is linked */
 @import url("base.css");
 @import url("game-library.css");

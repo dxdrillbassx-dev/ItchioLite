@@ -1,0 +1,31 @@
+ПАЛИТРА CATio — РОВНО 9 ЦВЕТОВ
+================================
+Базовые (твои 3):
+  --rust      #B7472A   ржавый
+  --chrome    #BFC4C7   хром
+  --graphite  #20252B   графит
+
++25% светлее:
+  --rust-light     #C9755F
+  --chrome-light   #CFD3D5
+  --graphite-light #585C60
+
+-25% темнее:
+  --rust-dark     #893520
+  --chrome-dark   #8F9395
+  --graphite-dark #181C20
+
+МЕНЯТЬ ЦВЕТА ТОЛЬКО В :root (блок продублирован в начале каждого css-файла).
+Вся программа — только эти 9 цветов (в виде var(--...)) и их
+color-mix(...N%, transparent) для полупрозрачности.
+
+Слои:
+  фон страницы   --graphite
+  глубокие панели/оверлеи --graphite-dark
+  карточки       --graphite-light
+  текст          --chrome (вторичный/приглушённый — --chrome-dark)
+  акцент         --rust (hover акцентов — --rust-light, тёмный акцент — --rust-dark)
+  hover поверхностей — --chrome-dark
+
+УСТАНОВКА: распаковать в C:\xampp\htdocs\itch-steam-like\ с заменой.
+Плюс не забыть: win32_edge.hh -> put_AreDefaultContextMenusEnabled(TRUE).

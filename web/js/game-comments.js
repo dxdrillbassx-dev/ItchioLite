@@ -23,7 +23,7 @@ function createCommentEl(c, viewer) {
   const canDelete = viewer && viewer.authorized &&
     (viewer.is_admin || viewer.user_id === +c.user_id);
   const avatar = c.avatar || escapeHtml((c.username || '?').charAt(0).toUpperCase());
-  const color = c.avatar_color || '#ef5b2c';
+  const color = c.avatar_color || '#B7472A';
 
   el.innerHTML = `
     <div class="comment-avatar" style="background:${escapeHtml(color)}">${avatar}</div>
@@ -654,7 +654,7 @@ function openGameUpdateModal(g) {
         </div>
         <div class="submit-modal-foot" style="display:flex;justify-content:flex-end;gap:8px">
           <button type="button" class="hp-btn-edit" data-close-upd>Отмена</button>
-          <button type="button" class="hp-btn-edit" id="upd-send" style="background:var(--accent);color:#12110e;border-color:var(--accent)">Отправить на проверку</button>
+          <button type="button" class="hp-btn-edit" id="upd-send" style="background:var(--accent);color:var(--graphite);border-color:var(--accent)">Отправить на проверку</button>
         </div>
       </div>`;
     document.body.appendChild(modal);

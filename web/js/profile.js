@@ -283,7 +283,7 @@ async function loadProfileActivity() {
       const cover = a.game_id ? ('media.php?type=cover&id=' + a.game_id) : '';
       return (
         '<div class="hp-friend-row hp-activity-item" data-id="' + (a.game_id || '') + '">' +
-          '<div class="hp-friend-avatar" style="' + (cover ? ('background-image:url(\'' + cover + '\')') : 'background:#3a3632') + '">' + (cover ? '' : '•') + '</div>' +
+          '<div class="hp-friend-avatar" style="' + (cover ? ('background-image:url(\'' + cover + '\')') : 'background:var(--graphite-light)') + '">' + (cover ? '' : '•') + '</div>' +
           '<div class="hp-friend-text">' +
             '<div class="hp-friend-name">' + escapeHtml(title) + '</div>' +
             '<div class="hp-friend-status">' + escapeHtml(timeLabel) + '</div>' +

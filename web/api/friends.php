@@ -11,7 +11,7 @@ function userPublicRow(array $u): array {
         'id' => (int)$u['id'],
         'username' => $u['username'],
         'avatar' => $u['avatar'] ?? '',
-        'avatar_color' => $u['avatar_color'] ?? '#ef5b2c',
+        'avatar_color' => $u['avatar_color'] ?? 'var(--rust)',
         'avatar_url' => $u['avatar_url'] ?? '',
         'banner_url' => $u['banner_url'] ?? '',
         'banner_pos' => $u['banner_pos'] ?? '50% 50%',

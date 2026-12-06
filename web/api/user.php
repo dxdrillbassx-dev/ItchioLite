@@ -26,7 +26,7 @@ try {
                     'role' => $user['role'] ?? 'user',
                     'balance' => (int)($user['balance'] ?? 0),
                     'avatar' => $user['avatar'] ?? '',
-                    'avatar_color' => $user['avatar_color'] ?? '#ef5b2c',
+                    'avatar_color' => $user['avatar_color'] ?? 'var(--rust)',
                     'avatar_url' => $user['avatar_url'] ?? '',
                     'banner_url' => $user['banner_url'] ?? '',
                     'banner_pos' => $user['banner_pos'] ?? '50% 50%',

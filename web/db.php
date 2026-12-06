@@ -65,7 +65,7 @@ function getDB() {
             role ENUM('admin','developer','user') NOT NULL DEFAULT 'user',
             balance INT NOT NULL DEFAULT 0,
             avatar VARCHAR(10) NOT NULL DEFAULT '',
-            avatar_color VARCHAR(7) NOT NULL DEFAULT '#ef5b2c',
+            avatar_color VARCHAR(7) NOT NULL DEFAULT 'var(--rust)',
             banner_url VARCHAR(512) NOT NULL DEFAULT '',
             karma INT NOT NULL DEFAULT 0,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -129,7 +129,7 @@ function getDB() {
             cover VARCHAR(255) NOT NULL DEFAULT '',
             cover_url VARCHAR(512) DEFAULT NULL,
             cover_emoji VARCHAR(8) NOT NULL DEFAULT '🎮',
-            cover_color VARCHAR(7) NOT NULL DEFAULT '#ef5b2c',
+            cover_color VARCHAR(7) NOT NULL DEFAULT 'var(--rust)',
             rating DECIMAL(3,1) NOT NULL DEFAULT 0.0,
             download_count INT UNSIGNED NOT NULL DEFAULT 0,
             is_published TINYINT(1) NOT NULL DEFAULT 1,
@@ -146,7 +146,7 @@ function getDB() {
         ensureColumn($pdo, 'users', 'role', "ENUM('admin','developer','user') NOT NULL DEFAULT 'user'");
         ensureColumn($pdo, 'users', 'balance', "INT NOT NULL DEFAULT 0");
         ensureColumn($pdo, 'users', 'avatar', "VARCHAR(10) NOT NULL DEFAULT ''");
-        ensureColumn($pdo, 'users', 'avatar_color', "VARCHAR(7) NOT NULL DEFAULT '#ef5b2c'");
+        ensureColumn($pdo, 'users', 'avatar_color', "VARCHAR(7) NOT NULL DEFAULT 'var(--rust)'");
 
         // Сессии: в старой схеме таблицы не было вообще — CREATE выше создаст новую.
         ensureColumn($pdo, 'sessions', 'ip', "VARCHAR(45) NOT NULL DEFAULT ''");
@@ -161,7 +161,7 @@ function getDB() {
         ensureColumn($pdo, 'games', 'tags', "VARCHAR(512) DEFAULT NULL");
         ensureColumn($pdo, 'games', 'cover_url', "VARCHAR(512) DEFAULT NULL");
         ensureColumn($pdo, 'games', 'cover_emoji', "VARCHAR(8) NOT NULL DEFAULT '🎮'");
-        ensureColumn($pdo, 'games', 'cover_color', "VARCHAR(7) NOT NULL DEFAULT '#ef5b2c'");
+        ensureColumn($pdo, 'games', 'cover_color', "VARCHAR(7) NOT NULL DEFAULT 'var(--rust)'");
         ensureColumn($pdo, 'games', 'download_count', "INT UNSIGNED NOT NULL DEFAULT 0");
         ensureColumn($pdo, 'games', 'is_published', "TINYINT(1) NOT NULL DEFAULT 1");
         ensureColumn($pdo, 'games', 'updated_at', "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP");
@@ -641,7 +641,7 @@ function getDB() {
         }
         $f = __DIR__ . '/offline.html';
         if (is_file($f)) { readfile($f); exit; }
-        echo '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>503</title></head><body style="background:#12110e;color:#c7c0b8;font-family:Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center"><div><h1 style="color:#fff">503 — кот без базы</h1><p>MySQL недоступен. Запусти его в XAMPP.</p><a href="javascript:location.reload()" style="color:#ef5b2c">Обновить</a></div></body></html>';
+        echo '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>503</title></head><body style="background:var(--graphite);color:var(--chrome);font-family:Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center"><div><h1 style="color:var(--chrome)">503 — кот без базы</h1><p>MySQL недоступен. Запусти его в XAMPP.</p><a href="javascript:location.reload()" style="color:var(--rust)">Обновить</a></div></body></html>';
         exit;
     }
 }
@@ -696,7 +696,7 @@ function catio_render_error(int $code = 500, ?string $kind = null): void {
         readfile($file);
         exit;
     }
-    echo '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>' . (int)$code . '</title></head><body style="background:#12110e;color:#c7c0b8;font-family:Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center"><div><h1 style="color:#fff">' . (int)$code . '</h1><p>' . htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') . '</p></div></body></html>';
+    echo '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>' . (int)$code . '</title></head><body style="background:var(--graphite);color:var(--chrome);font-family:Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center"><div><h1 style="color:var(--chrome)">' . (int)$code . '</h1><p>' . htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') . '</p></div></body></html>';
     exit;
 }
 

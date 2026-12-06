@@ -97,12 +97,12 @@ if (!$isClient && $currentView === 'library') {
 
 // Аватар: фото если загружено, иначе инициал на цветном фоне
 $avatarText = '';
-$avatarColor = '#ef5b2c';
+$avatarColor = 'var(--rust)';
 $avatarUrl = '';
 if ($isAuthorized) {
     $avatarUrl = $user['avatar_url'] ?? '';
     $avatarText = mb_strtoupper(mb_substr($user['username'], 0, 1));
-    $avatarColor = $user['avatar_color'] ?? '#ef5b2c';
+    $avatarColor = $user['avatar_color'] ?? 'var(--rust)';
 }
 function avatarStyleAttr($url, $color, $uid = 0) {
     if ($url) {
@@ -138,24 +138,24 @@ if ($isAuthorized) {
   <title>CATio</title>
   <link rel="icon" type="image/x-icon" href="logo.ico" />
   <?php $assetVer = (string)max(@filemtime(__DIR__ . '/css/base.css') ?: 0, @filemtime(__DIR__ . '/css/game-library.css') ?: 0, @filemtime(__DIR__ . '/css/shell.css') ?: 0, @filemtime(__DIR__ . '/css/social.css') ?: 0, @filemtime(__DIR__ . '/css/game-extra.css') ?: 0, @filemtime(__DIR__ . '/css/cart-publish.css') ?: 0, @filemtime(__DIR__ . '/css/workshop-admin.css') ?: 0, @filemtime(__DIR__ . '/css/catio-fixes.css') ?: 0, @filemtime(__DIR__ . '/js/app.js') ?: 0, @filemtime(__DIR__ . '/js/game-actions.js') ?: 0, @filemtime(__DIR__ . '/js/game-comments.js') ?: 0, @filemtime(__DIR__ . '/js/admin-import.js') ?: 0, @filemtime(__DIR__ . '/js/gallery.js') ?: 0, @filemtime(__DIR__ . '/js/settings-ui.js') ?: 0, @filemtime(__DIR__ . '/js/publishers.js') ?: 0, @filemtime(__DIR__ . '/js/icons.js') ?: 0, @filemtime(__DIR__ . '/js/game-format.js') ?: 0, @filemtime(__DIR__ . '/js/user-ui.js') ?: 0, @filemtime(__DIR__ . '/js/catio-lazy.js') ?: 0, @filemtime(__DIR__ . '/js/profile.js') ?: 0, @filemtime(__DIR__ . '/css/admin-users.css') ?: 0, @filemtime(__DIR__ . '/partials/modals.php') ?: 0); ?>
-  <link rel="stylesheet" href="css/base.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
-  <link rel="stylesheet" href="css/game-library.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
-  <link rel="stylesheet" href="css/shell.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
-  <link rel="stylesheet" href="css/social.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
-  <link rel="stylesheet" href="css/game-extra.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
-  <link rel="stylesheet" href="css/cart-publish.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
-  <link rel="stylesheet" href="css/workshop-admin.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
-  <link rel="stylesheet" href="css/catio-fixes.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/base.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/game-library.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/shell.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/social.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/game-extra.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/cart-publish.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/workshop-admin.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/catio-fixes.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <?php if ($isClient): ?>
-  <style>.topbar{display:none!important}body{margin:0;background:#12110e}</style>
+  <style>.topbar{display:none!important}body{margin:0;background:var(--graphite)}</style>
   <?php endif; ?>
 
 
 
-  <link rel="stylesheet" href="css/admin-users.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
+  <link rel="stylesheet" href="cssnew/admin-users.css?v=<?php echo isset($assetVer) ? $assetVer : time(); ?>">
 </head>
 <body class="<?php echo ($isClient ? 'client' : 'web') . ($isAuthorized ? '' : ' guest') . (!empty($isAux) ? ' aux aux-' . htmlspecialchars($aux, ENT_QUOTES, 'UTF-8') : ''); ?>">
   <div id="app">
@@ -395,7 +395,7 @@ if ($isAuthorized) {
             <!-- 3. Цена -->
             <div class="filter-block filter-block-price">
               <button type="button" class="filter-block-head" aria-expanded="true">
-                <span class="filter-dot" style="background:#ef5b2c"></span>
+                <span class="filter-dot" style="background:var(--rust)"></span>
                 <span>Цена</span>
                 <span class="hp-side-arrow" aria-hidden="true"><?= icon('chevron-down', 16) ?></span>
               </button>
@@ -411,14 +411,14 @@ if ($isAuthorized) {
             <!-- 4. Жанры -->
             <div class="filter-block">
               <button type="button" class="filter-block-head" aria-expanded="true">
-                <span class="filter-dot" style="background:#a78bfa"></span>
+                <span class="filter-dot" style="background:var(--rust-light)"></span>
                 <span>Жанры</span>
                 <span class="filter-count" id="genre-count"></span>
                 <span class="hp-side-arrow" aria-hidden="true"><?= icon('chevron-down', 16) ?></span>
               </button>
               <div class="filter-block-body">
                 <div class="search-field">
-                  <?= icon('search', 13, 'search-field-icon') ?>
+                  <?= icon('search', 14, 'search-field-icon') ?>
                   <input type="text" class="filter-search" id="genre-filter-search" placeholder="Фильтр..." />
                 </div>
                 <div class="filter-opts" id="genre-opts"></div>
@@ -428,14 +428,14 @@ if ($isAuthorized) {
             <!-- 5. Разработчики -->
             <div class="filter-block">
               <button type="button" class="filter-block-head" aria-expanded="true">
-                <span class="filter-dot" style="background:#f472b6"></span>
+                <span class="filter-dot" style="background:var(--rust-light)"></span>
                 <span>Разработчики</span>
                 <span class="filter-count" id="dev-count"></span>
                 <span class="hp-side-arrow" aria-hidden="true"><?= icon('chevron-down', 16) ?></span>
               </button>
               <div class="filter-block-body">
                 <div class="search-field">
-                  <?= icon('search', 13, 'search-field-icon') ?>
+                  <?= icon('search', 14, 'search-field-icon') ?>
                   <input type="text" class="filter-search" id="dev-filter-search" placeholder="Фильтр..." />
                 </div>
                 <div class="filter-opts" id="dev-opts"></div>
@@ -635,7 +635,7 @@ if ($isAuthorized) {
           </div>
           <div class="submit-modal-foot">
             <button type="button" class="hp-btn-edit" id="ws-filters-reset">Сбросить</button>
-            <button type="button" class="hp-btn-edit" id="ws-filters-apply" style="background:var(--accent);color:#12110e;border-color:var(--accent)">Применить</button>
+            <button type="button" class="hp-btn-edit" id="ws-filters-apply" style="background:var(--accent);color:var(--graphite);border-color:var(--accent)">Применить</button>
           </div>
         </div>
       </div>
@@ -729,7 +729,7 @@ if ($isAuthorized) {
               <div class="hp-user">
                 <div class="hp-avatar" id="hp-avatar" style="<?php
                   if (!empty($user['avatar_url'])) {
-                    echo avatarStyleAttr($user['avatar_url'] ?? '', $user['avatar_color'] ?? '#ef5b2c', (int)($user['id'] ?? 0));
+                    echo avatarStyleAttr($user['avatar_url'] ?? '', $user['avatar_color'] ?? 'var(--rust)', (int)($user['id'] ?? 0));
                   } else {
                     echo 'background:' . htmlspecialchars($avatarColor) . ';';
                   }
@@ -940,7 +940,7 @@ if ($isAuthorized) {
               <div class="hp-edit-avatar-wrap">
                 <div class="hp-edit-avatar" id="hp-edit-avatar" style="<?php
                   if (!empty($user['avatar_url'])) {
-                    echo avatarStyleAttr($user['avatar_url'] ?? '', $user['avatar_color'] ?? '#ef5b2c', (int)($user['id'] ?? 0));
+                    echo avatarStyleAttr($user['avatar_url'] ?? '', $user['avatar_color'] ?? 'var(--rust)', (int)($user['id'] ?? 0));
                   } else {
                     echo 'background:' . htmlspecialchars($avatarColor) . ';';
                   }

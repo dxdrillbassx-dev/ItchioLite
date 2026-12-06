@@ -278,7 +278,7 @@ function getAuthState() {
             'role' => $user['role'],
             'balance' => (int)$user['balance'],
             'avatar' => $user['avatar'],
-            'avatar_color' => $user['avatar_color'] ?? '#ef5b2c',
+            'avatar_color' => $user['avatar_color'] ?? 'var(--rust)',
             'avatar_url' => $user['avatar_url'] ?? '',
             'banner_url' => $user['banner_url'] ?? '',
             'banner_pos' => $user['banner_pos'] ?? '50% 50%',

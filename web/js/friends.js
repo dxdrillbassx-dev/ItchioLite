@@ -11,7 +11,7 @@ function friendAvatarStyle(u) {
   if (u.avatar_url) {
     return `background-image:url('${u.avatar_url}');background-size:cover;background-position:center;`;
   }
-  const color = u.avatar_color || '#ef5b2c';
+  const color = u.avatar_color || '#B7472A';
   return `background:${color};`;
 }
 function friendAvatarText(u) {
@@ -595,7 +595,7 @@ function renderForeignProfile(p, library, viewerIsAdmin) {
       av.textContent = '';
     } else {
       av.style.backgroundImage = '';
-      av.style.background = p.avatar_color || '#ef5b2c';
+      av.style.background = p.avatar_color || 'var(--rust)';
       av.textContent = p.avatar || (p.username || '?').slice(0, 1).toUpperCase();
     }
   }

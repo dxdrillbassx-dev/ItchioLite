@@ -1,56 +1,70 @@
-/* === base.css: tokens, topbar, layout, catalog, auth, buttons === */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --rust:#B7472A; --rust-light:#C9755F; --rust-dark:#893520;
+  --chrome:#BFC4C7; --chrome-light:#CFD3D5; --chrome-dark:#8F9395;
+  --graphite:#20252B; --graphite-light:#585C60; --graphite-dark:#181C20;
 
-:root,
-html[data-theme="dark"] {
-  --bg: #12110e;
-  --bg-elevated: #1a1814;
-  --bg-card: #221f1a;
-  --bg-hover: #2e2a24;
-  --text: #c7c0b8;
-  --text-bright: #ffffff;
-  --text-muted: #8a837c;
-  --accent: #ef5b2c;
-  --accent-hover: #ff6b3c;
-  --price: #ef5b2c;
-  --border: #2e2a24;
-  --line: #2e2a24;
-  --ink: #1a1814;
-  --cream: #f0ebe3;
-  --ember: #ef5b2c;
+  /* === СЛОИ — чтобы ничего не сливалось ===
+     страница: --graphite | глубокие панели/оверлеи: --graphite-dark
+     карточки: --graphite-light | текст: --chrome (приглушённый --chrome-dark)
+     акценты/кнопки: --rust (hover --rust-light) | hover поверхностей: --chrome-dark */
+  --bg: var(--graphite);
+  --bg-elevated: var(--graphite-dark);
+  --bg-card: var(--graphite-light);
+  --bg-hover: color-mix(in srgb, var(--chrome-dark) 25%, transparent);
+  --border: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --line: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --overlay: color-mix(in srgb, var(--graphite-dark) 70%, transparent);
+  --shadow: 0 8px 24px color-mix(in srgb, var(--graphite-dark) 60%, transparent);
+  --text: var(--chrome);
+  --text-bright: var(--chrome);
+  --text-muted: var(--chrome-dark);
+  --ink: var(--graphite);
+  --accent: var(--rust);
+  --accent-hover: var(--rust-light);
+  --price: var(--rust);
+  --cream: var(--chrome);
+  --ember: var(--rust);
+  --topbar-bg: var(--graphite-dark);
+  --sidebar-bg: var(--graphite-dark);
   --radius: 8px;
   --radius-xl: 12px;
-  --shadow: 0 8px 24px rgba(0,0,0,0.5);
-  --topbar-bg: #1a1814;
-  --sidebar-bg: #161412;
-  --overlay: rgba(0,0,0,0.55);
   --font: 'Inter', system-ui, -apple-system, sans-serif;
   --hero-h: 320px;
   --hero-h-sm: 220px;
   --web-content-max: 1177px;
 }
 
+/* ==========================================================
+   ПАЛИТРА CATio — 9 цветов. Менять ТОЛЬКО здесь.
+   Все остальные цвета программы — производные var(--...)
+   ========================================================== */
+
+/* === base.css: tokens, topbar, layout, catalog, auth, buttons === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* алиасы слоёв — в :root выше (как во всех css-файлах) */
+
 /* Светлая тема */
 html[data-theme="light"] {
-  --bg: #f3f1ed;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: #ebe7e1;
-  --text: #4a453e;
-  --text-bright: #1a1814;
-  --text-muted: #7a746c;
-  --accent: #ef5b2c;
-  --accent-hover: #d94e22;
-  --price: #d94e22;
-  --border: #e2ddd6;
-  --line: #e2ddd6;
-  --ink: #1a1814;
-  --cream: #f7f5f1;
-  --ember: #ef5b2c;
-  --shadow: 0 8px 24px rgba(26,24,20,0.08);
-  --topbar-bg: #ffffff;
-  --sidebar-bg: #f7f5f1;
-  --overlay: rgba(26,24,20,0.35);
+  --bg: var(--chrome);
+  --bg-elevated: var(--chrome);
+  --bg-card: var(--chrome);
+  --bg-hover: var(--chrome);
+  --text: var(--graphite-light);
+  --text-bright: var(--graphite);
+  --text-muted: var(--chrome-dark);
+  --accent: var(--rust);
+  --accent-hover: var(--rust);
+  --price: var(--rust);
+  --border: var(--chrome);
+  --line: var(--chrome);
+  --ink: var(--graphite);
+  --cream: var(--chrome);
+  --ember: var(--rust);
+  --shadow: 0 8px 24px color-mix(in srgb, var(--graphite) 8%, transparent);
+  --topbar-bg: var(--chrome);
+  --sidebar-bg: var(--chrome);
+  --overlay: color-mix(in srgb, var(--graphite) 35%, transparent);
 }
 
 html, body {
@@ -95,7 +109,7 @@ html, body {
 .logo-icon {
   width: 32px; height: 32px;
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -172,7 +186,7 @@ html, body {
   width: 32px; height: 32px;
   border-radius: 9px;
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,7 +238,7 @@ html, body {
   height: 44px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: var(--bg);
   padding: 0 14px;
   font-family: inherit;
   font-size: 0.9rem;
@@ -240,7 +254,7 @@ html, body {
   height: 44px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: var(--bg);
   padding: 0 12px;
   font-family: inherit;
   font-size: 0.9rem;
@@ -283,7 +297,7 @@ html, body {
 
 .chip:hover {
   color: var(--text-bright);
-  border-color: #4a443c;
+  border-color: var(--graphite-light);
 }
 
 .chip.active {
@@ -359,7 +373,7 @@ html, body {
 
 .star {
   font-size: 1.1rem;
-  color: #3d3830;
+  color: var(--graphite-light);
   line-height: 1;
 }
 
@@ -387,14 +401,14 @@ html, body {
 }
 
 .hero-price.paid {
-  background: rgba(239, 91, 44, 0.2);
+  background: color-mix(in srgb, var(--rust) 20%, transparent);
   color: var(--accent);
 }
 
 .hero-cover {
   position: relative;
   min-height: 280px;
-  background: linear-gradient(135deg, #2e2a24, #1a1814);
+  background: linear-gradient(135deg, var(--graphite), var(--graphite));
 }
 
 .hero-cover img {
@@ -455,12 +469,12 @@ html, body {
 
 .game-cover {
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #2e2a24, #221f1a);
+  background: linear-gradient(135deg, var(--graphite), var(--graphite));
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 2.5rem;
-  color: rgba(255,255,255,0.25);
+  color: color-mix(in srgb, var(--chrome) 25%, transparent);
 }
 
 .game-cover img {
@@ -499,7 +513,7 @@ html, body {
 .tag {
   font-size: 0.7rem;
   padding: 2px 7px;
-  background: rgba(239,91,44,0.15);
+  background: color-mix(in srgb, var(--rust) 15%, transparent);
   color: var(--accent);
   border-radius: 999px;
 }
@@ -522,7 +536,7 @@ html, body {
 
 .btn-get {
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   border: none;
   font-family: inherit;
   font-weight: 600;
@@ -536,11 +550,11 @@ html, body {
 
 /* «В библиотеке» — уже куплено: зелёный ярлык, не предлагает купить снова */
 .btn-get.owned {
-  background: #3e7d4e;
-  color: #f0ebe3;
+  background: var(--chrome-dark);
+  color: var(--chrome);
   cursor: default;
 }
-.btn-get.owned:hover { background: #3e7d4e; }
+.btn-get.owned:hover { background: var(--chrome-dark); }
 .btn-get:disabled { opacity: .6; cursor: default; }
 
 .loading, .placeholder {
@@ -572,13 +586,13 @@ html, body {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.75);
+  background: color-mix(in srgb, var(--graphite) 75%, transparent);
   backdrop-filter: blur(4px);
 }
 
 .modal-content {
   position: relative;
-  background: var(--bg-elevated);
+  background: var(--bg);
   border-radius: 12px;
   max-width: 720px;
   width: 100%;
@@ -605,7 +619,7 @@ html, body {
 
 .modal-close:hover {
   color: var(--text-bright);
-  background: rgba(255,255,255,0.08);
+  background: color-mix(in srgb, var(--chrome) 8%, transparent);
 }
 
 .modal-title {
@@ -627,7 +641,7 @@ html, body {
 
 .btn-primary {
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   border: none;
   font-family: inherit;
   font-weight: 600;
@@ -648,8 +662,8 @@ html, body {
 /* ===== SCROLLBAR ===== */
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #3d3830; border-radius: 5px; }
-::-webkit-scrollbar-thumb:hover { background: #4e483f; }
+::-webkit-scrollbar-thumb { background: var(--graphite-light); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--graphite-light); }
 
 /* ===== PROFILE ===== */
 .profile-page { max-width: none; }
@@ -670,7 +684,7 @@ html, body {
   height: 88px;
   border-radius: 50%;
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   display: grid;
   place-items: center;
   font-size: 2rem;
@@ -743,7 +757,7 @@ html, body {
   justify-content: center;
   padding: 8px 20px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--chrome);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -795,7 +809,7 @@ html, body {
   margin-top: 24px;
   display: grid;
   gap: 12px;
-  background: var(--bg-elevated);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 16px;
@@ -819,7 +833,7 @@ html, body {
   color: var(--cream);
   transition: background 0.15s ease;
 }
-.auth-tab.active { background: var(--ember); color: #12110e; }
+.auth-tab.active { background: var(--ember); color: var(--graphite); }
 .auth-tab.active:hover { filter: brightness(1.1); }
 .auth-tab:not(.active):hover { background: var(--line); }
 
@@ -865,7 +879,7 @@ html, body {
   border-radius: 999px;
   cursor: pointer;
   background: var(--ember);
-  color: #12110e;
+  color: var(--graphite);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
@@ -898,7 +912,7 @@ html, body {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(239, 91, 44, 0.15);
+  background: color-mix(in srgb, var(--rust) 15%, transparent);
   color: var(--accent);
   font-size: 0.8rem;
   font-weight: 600;
@@ -943,7 +957,7 @@ button.avatar {
 
 button.avatar:hover {
   transform: scale(1.08);
-  box-shadow: 0 0 0 3px rgba(239, 91, 44, 0.25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rust) 25%, transparent);
 }
 
 .user-menu {
@@ -951,12 +965,12 @@ button.avatar:hover {
   top: calc(100% + 6px);
   right: 0;
   width: 220px;
-  background: rgba(26, 24, 20, 0.92);
+  background: color-mix(in srgb, var(--graphite) 92%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   border-radius: 10px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--graphite) 45%, transparent);
   overflow: hidden;
   z-index: 10040;
   padding: 4px;
@@ -1058,7 +1072,7 @@ button.avatar:hover {
 }
 
 .user-menu-item.danger:hover {
-  background: rgba(239, 91, 44, 0.12);
+  background: color-mix(in srgb, var(--rust) 12%, transparent);
   color: var(--accent);
 }
 
@@ -1079,8 +1093,8 @@ button.avatar:hover {
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: #e11d48;
-  color: #fff;
+  background: var(--rust);
+  color: var(--chrome);
   font-size: 10px;
   font-weight: 700;
   display: inline-flex;
@@ -1106,7 +1120,7 @@ button.avatar:hover {
   margin: 0 auto 20px;
   border-radius: 18px;
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -1129,7 +1143,7 @@ button.avatar:hover {
 
 .btn-retry {
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   border: none;
   font-family: inherit;
   font-weight: 600;
@@ -1196,7 +1210,7 @@ button.avatar:hover {
 
 .btn-download {
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   border: none;
   font-family: inherit;
   font-weight: 600;
@@ -1241,7 +1255,7 @@ button.avatar:hover {
 }
 .store-tab:hover { color: var(--text-bright); background: var(--bg-hover); }
 .store-tab.active {
-  color: #12110e;
+  color: var(--graphite);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -1251,7 +1265,7 @@ button.avatar:hover {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(18,17,14,.85);
+  background: color-mix(in srgb, var(--graphite) 85%, transparent);
   color: var(--cream);
   font-size: .72rem;
   font-weight: 700;
@@ -1263,8 +1277,8 @@ button.avatar:hover {
 .card-badge.owned {
   left: auto;
   right: 10px;
-  background: rgba(62,125,78,.92);
-  color: #fff;
+  background: color-mix(in srgb, var(--chrome-dark) 92%, transparent);
+  color: var(--chrome);
 }
 .game-cover { position: relative; }
 .game-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1283,7 +1297,7 @@ button.avatar:hover {
   margin-left: 6px;
   padding: 0 6px;
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   font-size: .72rem;
   font-weight: 800;
   border-radius: 10px;
@@ -1295,7 +1309,7 @@ button.avatar:hover {
   left: 50%;
   bottom: 28px;
   transform: translateX(-50%) translateY(20px);
-  background: var(--bg-elevated);
+  background: var(--bg);
   color: var(--text-bright);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1329,8 +1343,8 @@ button.avatar:hover {
   transition: background .15s, color .15s;
 }
 .btn-ghost:hover { background: var(--bg-hover); color: var(--text-bright); }
-.btn-ghost.danger { color: #e0654a; border-color: rgba(224,101,74,.4); }
-.btn-ghost.danger:hover { background: rgba(224,101,74,.12); }
+.btn-ghost.danger { color: var(--rust-light); border-color: color-mix(in srgb, var(--rust-light) 40%, transparent); }
+.btn-ghost.danger:hover { background: color-mix(in srgb, var(--rust-light) 12%, transparent); }
 
 .btn-link {
   font-family: inherit;

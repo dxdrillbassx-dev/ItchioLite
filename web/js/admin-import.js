@@ -73,10 +73,10 @@ function ensureExportProgressModal() {
           <span id="export-progress-label" style="font-size:0.85rem;color:var(--text-muted)">Подготовка…</span>
           <span id="export-progress-pct" style="font-weight:700;font-variant-numeric:tabular-nums">0%</span>
         </div>
-        <div style="height:10px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden">
-          <div id="export-progress-bar" style="height:100%;width:0%;background:var(--accent,#ef5b2c);transition:width .2s ease"></div>
+        <div style="height:10px;border-radius:999px;background:color-mix(in srgb, var(--chrome) 8%, transparent);overflow:hidden">
+          <div id="export-progress-bar" style="height:100%;width:0%;background:var(--accent,var(--rust));transition:width .2s ease"></div>
         </div>
-        <div id="export-progress-console" style="margin-top:14px;height:220px;overflow:auto;background:#0d0c0b;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;color:#c8f5c0"></div>
+        <div id="export-progress-console" style="margin-top:14px;height:220px;overflow:auto;background:var(--graphite);border:1px solid color-mix(in srgb, var(--chrome) 8%, transparent);border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;color:var(--chrome)"></div>
       </div>
     </div>`;
   document.body.appendChild(modal);
@@ -1884,8 +1884,8 @@ async function openAdminWorkshopItem(type, id) {
         </div>
         <div class="submit-modal-foot" style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
           <button type="button" class="btn-ghost" id="ws-admin-cancel" data-close-ws-admin>Отменить</button>
-          <button type="button" class="hp-btn-edit" id="ws-admin-reject" style="color:#f66">Отклонить</button>
-          <button type="button" class="hp-btn-edit" id="ws-admin-approve" style="background:var(--accent);color:#12110e;border-color:var(--accent)">Опубликовать</button>
+          <button type="button" class="hp-btn-edit" id="ws-admin-reject" style="color:var(--rust-light)">Отклонить</button>
+          <button type="button" class="hp-btn-edit" id="ws-admin-approve" style="background:var(--accent);color:var(--graphite);border-color:var(--accent)">Опубликовать</button>
         </div>
       </div>`;
     document.body.appendChild(existing);
@@ -2368,7 +2368,7 @@ function bindAdminMediaPreviews() {
           if (!tmp) {
             tmp = document.createElement('div');
             tmp.className = 'admin-media-thumb is-pending-cover';
-            tmp.innerHTML = '<img alt="" /><span class="settings-hint" style="position:absolute;bottom:2px;left:2px;right:2px;font-size:10px;background:rgba(0,0,0,.65);color:#fff;text-align:center;border-radius:2px">новая</span>';
+            tmp.innerHTML = '<img alt="" /><span class="settings-hint" style="position:absolute;bottom:2px;left:2px;right:2px;font-size:10px;background:color-mix(in srgb, var(--graphite) 65%, transparent);color:var(--chrome);text-align:center;border-radius:2px">новая</span>';
             media.prepend(tmp);
           }
           const img = tmp.querySelector('img');
@@ -2685,7 +2685,7 @@ function applyGamePackToSubmitForm(data) {
       prevBox.style.gap = '6px';
       prevBox.innerHTML = shotUrls.slice(0, 12).map(u => {
         const src = (u.startsWith('http') || u.startsWith('uploads/') || u.startsWith('/')) ? u : u;
-        return '<div class="pub-shot-item" title="' + escapeHtml(src) + '" style="background-image:url(\'' + String(src).replace(/'/g, '%27') + '\');background-size:cover;background-position:center;width:72px;height:48px;border-radius:6px;display:inline-block;border:1px solid rgba(255,255,255,0.12)"></div>';
+        return '<div class="pub-shot-item" title="' + escapeHtml(src) + '" style="background-image:url(\'' + String(src).replace(/'/g, '%27') + '\');background-size:cover;background-position:center;width:72px;height:48px;border-radius:6px;display:inline-block;border:1px solid color-mix(in srgb, var(--chrome) 12%, transparent)"></div>';
       }).join('');
     }
     console.log('[import] screenshots', shotUrls.length, shotUrls);
@@ -2876,7 +2876,7 @@ function adminUserPaintHero(u) {
       av.textContent = '';
     } else {
       av.style.backgroundImage = '';
-      av.style.backgroundColor = (u && u.avatar_color) || '#ef5b2c';
+      av.style.backgroundColor = (u && u.avatar_color) || 'var(--rust)';
       av.textContent = letter;
     }
   }
@@ -2962,14 +2962,14 @@ function adminUserUpdateBanState(u) {
   const el = document.getElementById('admin-user-ban-state');
   if (!el) return;
   if (+(u && u.is_banned)) {
-    let s = 'Статус: <b style="color:#ff8a9a">забанен</b>';
+    let s = 'Статус: <b style="color:var(--rust-light)">забанен</b>';
     if (u.banned_until) s += ' до ' + adminUserFmtDate(u.banned_until);
     else s += ' навсегда';
     if (u.ban_reason) s += '<br>Причина: ' + escapeHtml(u.ban_reason);
     if (u.banned_by_name) s += '<br>Кто: ' + escapeHtml(u.banned_by_name);
     el.innerHTML = s;
   } else {
-    el.innerHTML = 'Статус: <b style="color:#9dffa8">активен</b>';
+    el.innerHTML = 'Статус: <b style="color:var(--chrome)">активен</b>';
   }
 }
 

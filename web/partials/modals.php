@@ -130,7 +130,7 @@
           </div>
           <canvas id="chat-draw-canvas" width="360" height="240"></canvas>
           <div class="chat-draw-tools">
-            <input type="color" id="chat-draw-color" value="#ef5b2c" />
+            <input type="color" id="chat-draw-color" value="var(--rust)" />
             <button type="button" id="chat-draw-clear">Очистить</button>
             <button type="button" id="chat-draw-send">Отправить</button>
           </div>
@@ -220,7 +220,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#ef5b2c">
+          <div class="privacy-point-ico" style="--c:var(--rust)">
             <?= icon('credit-card', 18) ?>
           </div>
           <div>
@@ -229,7 +229,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#f0c14b">
+          <div class="privacy-point-ico" style="--c:var(--rust-light)">
             <?= icon('info', 18) ?>
           </div>
           <div>
@@ -238,7 +238,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#6ea8fe">
+          <div class="privacy-point-ico" style="--c:var(--rust-light)">
             <?= icon('clock', 18) ?>
           </div>
           <div>
@@ -247,7 +247,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#6fdf8b">
+          <div class="privacy-point-ico" style="--c:var(--chrome)">
             <?= icon('message', 18) ?>
           </div>
           <div>
@@ -855,7 +855,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#ef5b2c">
+          <div class="privacy-point-ico" style="--c:var(--rust)">
             <?= icon('shield', 18) ?>
           </div>
           <div>
@@ -864,7 +864,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#6ea8fe">
+          <div class="privacy-point-ico" style="--c:var(--rust-light)">
             <?= icon('image', 18) ?>
           </div>
           <div>
@@ -873,7 +873,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#6fdf8b">
+          <div class="privacy-point-ico" style="--c:var(--chrome)">
             <?= icon('check-square', 18) ?>
           </div>
           <div>
@@ -882,7 +882,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#f0c14b">
+          <div class="privacy-point-ico" style="--c:var(--rust-light)">
             <?= icon('info', 18) ?>
           </div>
           <div>
@@ -1422,7 +1422,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#ef5b2c">
+          <div class="privacy-point-ico" style="--c:var(--rust)">
             <?= icon('user', 18) ?>
           </div>
           <div>
@@ -1431,7 +1431,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#6ea8fe">
+          <div class="privacy-point-ico" style="--c:var(--rust-light)">
             <?= icon('settings', 18) ?>
           </div>
           <div>
@@ -1440,7 +1440,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#6fdf8b">
+          <div class="privacy-point-ico" style="--c:var(--chrome)">
             <?= icon('lock', 18) ?>
           </div>
           <div>
@@ -1449,7 +1449,7 @@
           </div>
         </div>
         <div class="privacy-point">
-          <div class="privacy-point-ico" style="--c:#f0c14b">
+          <div class="privacy-point-ico" style="--c:var(--rust-light)">
             <?= icon('trash-simple', 18) ?>
           </div>
           <div>
@@ -1650,7 +1650,7 @@
     </div>
     <div class="submit-modal-foot">
       <button type="button" class="hp-btn-edit" data-close-install>Отмена</button>
-      <button type="button" class="hp-btn-edit" id="install-confirm" style="background:var(--accent);color:#12110e;border-color:var(--accent)">Установить</button>
+      <button type="button" class="hp-btn-edit" id="install-confirm" style="background:var(--accent);color:var(--graphite);border-color:var(--accent)">Установить</button>
     </div>
   </div>
 </div>

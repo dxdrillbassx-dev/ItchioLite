@@ -132,7 +132,7 @@ function showTrailerFallback(box, src, thumb, wrap) {
   if (thumb) {
     box.innerHTML = `<img id="gallery-main-img" src="${escapeHtml(thumb)}" alt="Трейлер" />`;
   } else {
-    box.innerHTML = `<div style="width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;color:#888">Трейлер недоступен</div>`;
+    box.innerHTML = `<div style="width:100%;height:100%;background:var(--graphite);display:flex;align-items:center;justify-content:center;color:var(--chrome-dark)">Трейлер недоступен</div>`;
   }
 }
 function setGalleryMain(wrap, type, src, thumb, fallbacks) {
@@ -152,7 +152,7 @@ function setGalleryMain(wrap, type, src, thumb, fallbacks) {
     if (yt) {
       box.innerHTML = `<iframe id="gallery-main-video" src="https://www.youtube.com/embed/${escapeHtml(yt)}?autoplay=1&mute=1&rel=0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen style="width:100%;height:100%;border:0;border-radius:8px;background:#000"></iframe>`;
+        allowfullscreen style="width:100%;height:100%;border:0;border-radius:8px;background:var(--graphite)"></iframe>`;
     } else {
       const queue = [String(src || '').replace(/^http:\/\//i, 'https://')]
         .concat((fallbacks || []).map(u => String(u).replace(/^http:\/\//i, 'https://')))

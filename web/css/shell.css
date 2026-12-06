@@ -1,3 +1,44 @@
+:root{
+  --rust:#B7472A; --rust-light:#C9755F; --rust-dark:#893520;
+  --chrome:#BFC4C7; --chrome-light:#CFD3D5; --chrome-dark:#8F9395;
+  --graphite:#20252B; --graphite-light:#585C60; --graphite-dark:#181C20;
+
+  /* === СЛОИ — чтобы ничего не сливалось ===
+     страница: --graphite | глубокие панели/оверлеи: --graphite-dark
+     карточки: --graphite-light | текст: --chrome (приглушённый --chrome-dark)
+     акценты/кнопки: --rust (hover --rust-light) | hover поверхностей: --chrome-dark */
+  --bg: var(--graphite);
+  --bg-elevated: var(--graphite-dark);
+  --bg-card: var(--graphite-light);
+  --bg-hover: color-mix(in srgb, var(--chrome-dark) 25%, transparent);
+  --border: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --line: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --overlay: color-mix(in srgb, var(--graphite-dark) 70%, transparent);
+  --shadow: 0 8px 24px color-mix(in srgb, var(--graphite-dark) 60%, transparent);
+  --text: var(--chrome);
+  --text-bright: var(--chrome);
+  --text-muted: var(--chrome-dark);
+  --ink: var(--graphite);
+  --accent: var(--rust);
+  --accent-hover: var(--rust-light);
+  --price: var(--rust);
+  --cream: var(--chrome);
+  --ember: var(--rust);
+  --topbar-bg: var(--graphite-dark);
+  --sidebar-bg: var(--graphite-dark);
+  --radius: 8px;
+  --radius-xl: 12px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --hero-h: 320px;
+  --hero-h-sm: 220px;
+  --web-content-max: 1177px;
+}
+
+/* ==========================================================
+   ПАЛИТРА CATio — 9 цветов. Менять ТОЛЬКО здесь.
+   Все остальные цвета программы — производные var(--...)
+   ========================================================== */
+
 /* === shell.css: lightbox, sidebar, home hydra, extra layout === */
 /* ===== ЛАЙТБОКС ===== */
 .lightbox {
@@ -11,7 +52,7 @@
 .lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10,9,7,.9);
+  background: color-mix(in srgb, var(--graphite) 90%, transparent);
 }
 .lightbox-img {
   position: relative;
@@ -182,7 +223,7 @@ body.client.auth-open .bottom-bar {
   place-items: center;
   font-weight: 700;
   font-size: 0.85rem;
-  color: #12110e;
+  color: var(--graphite);
   background: var(--accent);
   flex-shrink: 0 !important;
   aspect-ratio: 1 / 1;
@@ -212,7 +253,7 @@ body.client.auth-open .bottom-bar {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #e11d48;
+  background: var(--rust);
   border: 2px solid var(--bg-elevated);
   box-sizing: border-box;
   pointer-events: none;
@@ -385,7 +426,7 @@ body.client.auth-open .bottom-bar {
 
 .side-lib-search {
   width: 100%;
-  background: var(--bg);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 6px 10px 6px 30px;
@@ -446,7 +487,7 @@ body.client.auth-open .bottom-bar {
   flex-shrink: 0;
   border-radius: 4px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--bg-elevated);
   color: var(--text-muted);
   font-size: 0.85rem;
   cursor: pointer;
@@ -467,14 +508,14 @@ body.client.auth-open .bottom-bar {
 .side-lib-tool.active {
   color: var(--accent);
   border-color: var(--accent);
-  background: rgba(239, 91, 44, 0.12);
+  background: color-mix(in srgb, var(--rust) 12%, transparent);
 }
 
 .side-lib-modal {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.04);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--graphite) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--chrome) 4%, transparent);
   padding: 6px;
   margin: 0;
   width: 220px;
@@ -612,9 +653,9 @@ body.client.auth-open .bottom-bar {
   width: 100%;
   padding: 6px 16px;
   /* тонкая полоска-разделитель на всю ширину — контент не сливается с табом */
-  border-top: 1px solid #3d3830;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  background: var(--bg-elevated, #1a1814);
+  border-top: 1px solid var(--graphite-light);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--chrome) 4%, transparent);
+  background: var(--bg-elevated, var(--graphite));
   color: var(--text-muted);
   font-size: 0.75rem;
   flex-shrink: 0;
@@ -669,7 +710,7 @@ body.client.auth-open .bottom-bar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(18, 17, 14, 0.92);
+  background: color-mix(in srgb, var(--graphite) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -686,33 +727,14 @@ body.client.auth-open .bottom-bar {
   margin-left: auto;
 }
 
-.head-back {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.12s ease, background 0.12s ease;
-}
+.head-back { width: 36px; height: 36px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: color-mix(in srgb, var(--chrome) 4%, transparent); color: var(--text-bright); cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; transition: color 0.12s, background 0.12s, border-color 0.12s; }
 .head-back svg {
   display: block;
   width: 18px;
   height: 18px;
 }
-.head-back:hover {
-  color: var(--text-bright);
-  background: rgba(255,255,255,0.06);
-}
-.head-back:active {
-  background: rgba(255,255,255,0.1);
-}
+.head-back:hover { color: var(--chrome); background: var(--accent); border-color: var(--accent); }
+.head-back:active { background: var(--rust-light); border-color: var(--rust-light); }
 
 .head-title {
   font-size: 1.05rem;
@@ -722,18 +744,9 @@ body.client.auth-open .bottom-bar {
 
 .head-search { margin-left: auto; }
 
-.head-search input {
-  width: 280px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 9px 14px;
-  color: var(--text-bright);
-  font-family: inherit;
-  font-size: 0.88rem;
-}
+.head-search input { width: 280px; background: color-mix(in srgb, var(--chrome) 4%, transparent); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; height: 36px; color: var(--text-bright); font-family: inherit; font-size: 0.88rem; }
 
-.head-search input:focus { outline: none; border-color: var(--text-muted); }
+.head-search input:focus { outline: none; border-color: var(--accent); }
 
 /* main внутри новой раскладки (только клиент) */
 body.client .content > .main {
@@ -761,16 +774,16 @@ body.web .main {
   height: var(--hero-h);
   min-height: var(--hero-h);
   border-radius: 0;
-  color: #dadbe1;
+  color: var(--chrome);
   overflow: hidden;
-  box-shadow: 0px 0px 15px 0px #000000;
+  box-shadow: 0px 0px 15px 0px var(--graphite);
   cursor: pointer;
-  border: solid 1px rgba(255, 255, 255, 0.08);
+  border: solid 1px color-mix(in srgb, var(--chrome) 8%, transparent);
   z-index: 1;
   flex-shrink: 0;
   position: relative;
   display: block;
-  background: #0e0d0c;
+  background: var(--graphite);
   margin: 0;
 }
 
@@ -791,7 +804,7 @@ body.web .main {
 .home-hero-grad {
   width: 100%;
   height: 100%;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 25%, transparent 100%);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--graphite) 80%, transparent) 25%, transparent 100%);
   position: relative;
   z-index: 1;
   display: flex;
@@ -824,9 +837,9 @@ body.web .main {
   margin: 0;
   font-size: 1.6rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--chrome);
   text-align: left;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--graphite) 60%, transparent);
   max-width: 700px;
 }
 @media (min-width: 768px) {
@@ -835,7 +848,7 @@ body.web .main {
 
 .home-hero-desc {
   max-width: 700px;
-  color: #c0c1c7;
+  color: var(--chrome);
   text-align: left;
   line-height: 20px;
   margin: 8px 0 0;
@@ -862,9 +875,9 @@ body.web .main {
   gap: 8px;
   padding: 8px 14px;
   border-radius: 6px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: rgba(255,255,255,0.04);
-  color: #c0c1c7;
+  border: 1px solid color-mix(in srgb, var(--chrome) 10%, transparent);
+  background: color-mix(in srgb, var(--chrome) 4%, transparent);
+  color: var(--chrome);
   font-family: inherit;
   font-weight: 600;
   font-size: 0.85rem;
@@ -872,17 +885,17 @@ body.web .main {
   transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 .home-pill svg { flex-shrink: 0; opacity: 0.9; }
-.home-pill:hover { color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+.home-pill:hover { color: var(--chrome); border-color: color-mix(in srgb, var(--chrome) 20%, transparent); background: color-mix(in srgb, var(--chrome) 6%, transparent); }
 .home-pill.active {
-  background: #fff;
-  color: #12110e;
-  border-color: #fff;
+  background: var(--chrome);
+  color: var(--graphite);
+  border-color: var(--chrome);
 }
 .home-pill.active svg { opacity: 1; }
 .home-pill.surprise { margin-left: auto; }
 
 .home-section-title {
-  color: #fff;
+  color: var(--chrome);
   font-size: 1.1rem;
   font-weight: 700;
   margin: 0;
@@ -935,18 +948,18 @@ body.web .main {
   min-height: 0 !important;
   max-height: none !important;
   aspect-ratio: 2.35 / 1;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--graphite) 45%, transparent);
   overflow: hidden; /* важно: обрезает stats до hover */
   border-radius: 6px;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid color-mix(in srgb, var(--chrome) 8%, transparent);
   outline: none;
   cursor: pointer;
   z-index: 1;
   position: relative;
   display: block;
   padding: 0;
-  background: #0a0a0a;
+  background: var(--graphite);
   text-align: left;
   box-sizing: border-box;
 }
@@ -954,8 +967,8 @@ body.web .main {
 .home-card:focus,
 .home-card:focus-visible {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.14); /* без оранжевого контура */
-  box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+  border-color: color-mix(in srgb, var(--chrome) 14%, transparent); /* без оранжевого контура */
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--graphite) 55%, transparent);
   outline: none;
 }
 .home-card:active { opacity: 0.85; }
@@ -984,8 +997,8 @@ body.web .main {
 .home-card-shade {
   background: linear-gradient(
     0deg,
-    rgba(0,0,0,0.82) 0%,
-    rgba(0,0,0,0.35) 45%,
+    color-mix(in srgb, var(--graphite) 82%, transparent) 0%,
+    color-mix(in srgb, var(--graphite) 35%, transparent) 45%,
     transparent 75%
   );
   width: 100%;
@@ -1001,7 +1014,7 @@ body.web .main {
 
 /* title + studio всегда видны; stats прячем до hover */
 .home-card-info {
-  color: #dadbe1;
+  color: var(--chrome);
   padding: 10px 14px 12px;
   display: flex;
   align-items: flex-start;
@@ -1026,17 +1039,17 @@ body.web .main {
   font-size: 15px;
   font-weight: 700;
   text-align: left;
-  color: #f0ebe3;
+  color: var(--chrome);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  text-shadow: 0 1px 4px color-mix(in srgb, var(--graphite) 80%, transparent);
 }
 
 .home-card-sub {
-  color: #c0c1c7;
+  color: var(--chrome);
   font-size: 0.75rem;
   font-weight: 600;
   margin: 0;
@@ -1054,7 +1067,7 @@ body.web .main {
   justify-content: flex-start;
   margin: 0;
   font-size: 12px;
-  color: #c0c1c7;
+  color: var(--chrome);
   max-height: 0;
   opacity: 0;
   overflow: hidden;
@@ -1072,7 +1085,7 @@ body.web .main {
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-  color: #c0c1c7;
+  color: var(--chrome);
 }
 .home-card-stats svg {
   flex-shrink: 0;
@@ -1168,19 +1181,14 @@ body.web .main {
 /* Правая панель фильтров */
 .store-filters { display: flex; flex-direction: column; gap: 12px; }
 
-.filter-block {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
+.filter-block { background: var(--graphite-dark); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .filter-block-head {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 12px 14px;
-  background: none;
+  background: color-mix(in srgb, var(--chrome) 10%, transparent);
   border: none;
   color: var(--text-bright);
   font-family: inherit;
@@ -1206,18 +1214,7 @@ body.web .main {
 }
 .filter-block-body { padding: 0; }
 .filter-block-body--open { padding: 10px 14px 14px; }
-.filter-search {
-  width: 100%;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 7px 10px 7px 32px;
-  color: var(--text-bright);
-  font-family: inherit;
-  font-size: 0.8rem;
-  margin-bottom: 8px;
-  box-sizing: border-box;
-}
+.filter-search { width: 100%; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px 6px 30px; color: var(--text-bright); font-family: inherit; font-size: 0.8125rem; /* 13px — как .side-lib-search */ margin-bottom: 8px; height: 30px; box-sizing: border-box; }
 .filter-search:focus { outline: none; border-color: var(--text-muted); }
 .filter-block-body .search-field {
   position: relative;
@@ -1269,7 +1266,7 @@ body.web .main {
 }
 .store-view-toggle {
   display: inline-flex;
-  background: var(--bg-elevated);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -1313,7 +1310,7 @@ body.web .main {
 .price-pill.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   font-weight: 600;
 }
 
@@ -1376,7 +1373,7 @@ body.web .main {
   z-index: 2;
 }
 .store-grid-overlay .price {
-  background: rgba(18, 17, 14, 0.85);
+  background: color-mix(in srgb, var(--graphite) 85%, transparent);
   backdrop-filter: blur(4px);
   padding: 3px 8px;
   border-radius: 6px;
@@ -1483,7 +1480,7 @@ body.client .content > .main:has(#view-library.active) {
   padding: 0 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,0.03);
+  background: color-mix(in srgb, var(--chrome) 3%, transparent);
   color: var(--text-muted);
   font-size: 0.84rem;
   display: flex;
@@ -1511,7 +1508,7 @@ body.client .content > .main:has(#view-library.active) {
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,0.03);
+  background: color-mix(in srgb, var(--chrome) 3%, transparent);
   color: var(--text-muted);
   font-size: 0.84rem;
 }
@@ -1523,9 +1520,9 @@ body.client .content > .main:has(#view-library.active) {
   align-items: flex-start;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(240, 193, 75, 0.35);
-  background: rgba(240, 193, 75, 0.08);
-  color: #f0c14b;
+  border: 1px solid color-mix(in srgb, var(--rust-light) 35%, transparent);
+  background: color-mix(in srgb, var(--rust-light) 8%, transparent);
+  color: var(--rust-light);
   font-size: 0.84rem;
   line-height: 1.4;
   margin-bottom: 16px;
@@ -1587,8 +1584,8 @@ body.client .content > .main:has(#view-library.active) {
   gap: 0;
   padding: 3px;
   border-radius: 10px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.06);
+  background: color-mix(in srgb, var(--chrome) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chrome) 6%, transparent);
 }
 .library-era-btn {
   display: inline-flex;
@@ -1610,7 +1607,7 @@ body.client .content > .main:has(#view-library.active) {
 .library-era-btn svg { flex-shrink: 0; opacity: 0.85; }
 .library-era-btn:hover { color: var(--text-bright); }
 .library-era-btn.active {
-  background: rgba(255,255,255,0.08);
+  background: color-mix(in srgb, var(--chrome) 8%, transparent);
   color: var(--text-bright);
 }
 
@@ -1618,8 +1615,8 @@ body.client .content > .main:has(#view-library.active) {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.06);
-  background: rgba(255,255,255,0.04);
+  border: 1px solid color-mix(in srgb, var(--chrome) 6%, transparent);
+  background: color-mix(in srgb, var(--chrome) 4%, transparent);
   color: var(--text-muted);
   display: inline-flex;
   align-items: center;
@@ -1627,9 +1624,9 @@ body.client .content > .main:has(#view-library.active) {
   cursor: pointer;
   transition: background .15s, color .15s, border-color .15s;
 }
-.library-installed-btn:hover { color: var(--text-bright); background: rgba(255,255,255,0.07); }
+.library-installed-btn:hover { color: var(--text-bright); background: color-mix(in srgb, var(--chrome) 7%, transparent); }
 .library-installed-btn.active {
-  color: #12110e;
+  color: var(--graphite);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -1649,8 +1646,8 @@ body.client .content > .main:has(#view-library.active) {
   gap: 2px;
   padding: 3px;
   border-radius: 10px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.06);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
 }
 .library-view-btn {
   width: 34px;
@@ -1666,7 +1663,7 @@ body.client .content > .main:has(#view-library.active) {
 }
 .library-view-btn:hover { color: var(--text-bright); }
 .library-view-btn.active {
-  background: rgba(255,255,255,0.1);
+  background: color-mix(in srgb, var(--chrome) 10%, transparent);
   color: var(--text-bright);
 }
 
@@ -1711,7 +1708,7 @@ body.client .content > .main:has(#view-library.active) {
   border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
-  background: var(--bg-card, #1a1814);
+  background: var(--bg-card, var(--graphite));
   border: 1px solid transparent;
   transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   outline: none;
@@ -1719,14 +1716,14 @@ body.client .content > .main:has(#view-library.active) {
 .lib-card:hover,
 .lib-card:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(255,255,255,0.12);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  border-color: color-mix(in srgb, var(--chrome) 12%, transparent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--graphite) 35%, transparent);
 }
 .lib-card-cover {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #141210;
+  background: var(--graphite);
 }
 /* portrait for compact/grid */
 .lib-grid.is-compact .lib-card-cover,
@@ -1756,11 +1753,11 @@ body.client .content > .main:has(#view-library.active) {
   height: 26px;
   padding: 0 8px;
   box-sizing: border-box;
-  background: rgba(0,0,0,0.6);
+  background: color-mix(in srgb, var(--graphite) 60%, transparent);
   border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--chrome);
   line-height: 1;
   z-index: 2;
 }
@@ -1773,13 +1770,13 @@ body.client .content > .main:has(#view-library.active) {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.92);
-  color: #04120c;
+  background: color-mix(in srgb, var(--chrome-dark) 92%, transparent);
+  color: var(--graphite);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--graphite) 35%, transparent);
 }
 
 .lib-card-ach {
@@ -1793,8 +1790,8 @@ body.client .content > .main:has(#view-library.active) {
   gap: 8px;
   padding: 5px 8px;
   border-radius: 6px;
-  background: rgba(0,0,0,0.55);
-  color: #fff;
+  background: color-mix(in srgb, var(--graphite) 55%, transparent);
+  color: var(--chrome);
   font-size: 0.7rem;
   font-weight: 600;
   z-index: 2;
@@ -1886,7 +1883,7 @@ body.client .content > .main:has(#view-library.active) {
   border-radius: 16px;
   display: flex; align-items: center; justify-content: center;
   font-size: 2rem;
-  color: #12110e;
+  color: var(--graphite);
   flex-shrink: 0;
 }
 .profile-name { font-size: 1.5rem; font-weight: 800; color: var(--text-bright); }
@@ -1899,18 +1896,18 @@ body.client .content > .main:has(#view-library.active) {
   margin: 14px 0 18px;
 }
 .btn-logout {
-  background: #c42b1c;
+  background: var(--rust);
   border: none;
   border-radius: 8px;
   padding: 9px 18px;
-  color: #fff;
+  color: var(--chrome);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: background .12s;
 }
-.btn-logout:hover { background: #a82315; }
+.btn-logout:hover { background: var(--rust); }
 
 .profile-body {
   display: grid;
@@ -2023,7 +2020,7 @@ body.client .content > .main:has(#view-library.active) {
 .game-hero2-grad {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18,17,14,0) 40%, rgba(18,17,14,.88) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--graphite) 0%, transparent) 40%, color-mix(in srgb, var(--graphite) 88%, transparent) 100%);
 }
 .game-actionbar {
   position: absolute;
@@ -2033,7 +2030,7 @@ body.client .content > .main:has(#view-library.active) {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 18px;
-  background: rgba(18, 17, 14, .72);
+  background: color-mix(in srgb, var(--graphite) 72%, transparent);
   backdrop-filter: blur(10px);
 }
 .game-actionbar-note { color: var(--cream); font-size: 0.9rem; }
@@ -2095,7 +2092,7 @@ body.client .content > .main:has(#view-library.active) {
 .hp-hero-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #1a1814 0%, #2a2520 50%, #1a1814 100%);
+  background: linear-gradient(135deg, var(--graphite-light) 0%, var(--graphite-light) 50%, var(--graphite-light) 100%);
   background-size: cover;
   background-position: 50% 50%;
   background-repeat: no-repeat;
@@ -2131,10 +2128,10 @@ body.client .content > .main:has(#view-library.active) {
   height: 36px;
   min-height: 36px;
   padding: 0 14px;
-  background: rgba(30,28,26,0.78);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: color-mix(in srgb, var(--graphite) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chrome) 10%, transparent);
   border-radius: 10px;
-  color: rgba(255,255,255,0.92);
+  color: color-mix(in srgb, var(--chrome) 92%, transparent);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 500;
@@ -2146,9 +2143,9 @@ body.client .content > .main:has(#view-library.active) {
   white-space: nowrap;
 }
 .hp-banner-upload:hover {
-  background: rgba(40,38,34,0.92);
-  border-color: rgba(255,255,255,0.16);
-  color: #fff;
+  background: color-mix(in srgb, var(--graphite) 92%, transparent);
+  border-color: color-mix(in srgb, var(--chrome) 16%, transparent);
+  color: var(--chrome);
 }
 
 .hp-user {
@@ -2173,9 +2170,9 @@ body.client .content > .main:has(#view-library.active) {
   justify-content: center;
   font-size: 2.2rem;
   font-weight: 700;
-  color: #fff;
-  border: 2px solid rgba(255,255,255,0.12);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  color: var(--chrome);
+  border: 2px solid color-mix(in srgb, var(--chrome) 12%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--graphite) 40%, transparent);
   flex-shrink: 0 !important;
   overflow: hidden;
   background-size: cover;
@@ -2198,34 +2195,34 @@ body.client .content > .main:has(#view-library.active) {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: none;
-  background: rgba(255,255,255,0.12);
+  background: color-mix(in srgb, var(--chrome) 12%, transparent);
   color: var(--text-bright);
   text-shadow: none;
 }
 .hp-role-badge.is-admin {
-  background: rgba(239, 91, 44, 0.25);
-  color: #ffb08a;
-  border: 1px solid rgba(239, 91, 44, 0.4);
+  background: color-mix(in srgb, var(--rust) 25%, transparent);
+  color: var(--rust-light);
+  border: 1px solid color-mix(in srgb, var(--rust) 40%, transparent);
 }
 .hp-role-badge.is-dev {
-  background: rgba(80, 160, 255, 0.2);
-  color: #9ec9ff;
-  border: 1px solid rgba(80, 160, 255, 0.35);
+  background: color-mix(in srgb, var(--rust) 20%, transparent);
+  color: var(--rust-light);
+  border: 1px solid color-mix(in srgb, var(--rust) 35%, transparent);
 }
 .hp-role-badge.is-banned {
-  background: rgba(220, 60, 60, 0.25);
-  color: #ff9a9a;
-  border: 1px solid rgba(220, 60, 60, 0.4);
+  background: color-mix(in srgb, var(--rust) 25%, transparent);
+  color: var(--rust-light);
+  border: 1px solid color-mix(in srgb, var(--rust) 40%, transparent);
 }
 .hp-role-badge.is-newbie {
-  background: rgba(120, 220, 140, 0.18);
-  color: #b6f0c2;
-  border: 1px solid rgba(120, 220, 140, 0.35);
+  background: color-mix(in srgb, var(--chrome) 18%, transparent);
+  color: var(--chrome);
+  border: 1px solid color-mix(in srgb, var(--chrome) 35%, transparent);
 }
 .hp-role-badge.is-user {
-  background: rgba(255,255,255,0.08);
+  background: color-mix(in srgb, var(--chrome) 8%, transparent);
   color: var(--text-muted);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid color-mix(in srgb, var(--chrome) 8%, transparent);
 }
 
 .hp-username {
@@ -2233,7 +2230,7 @@ body.client .content > .main:has(#view-library.active) {
   font-weight: 700;
   color: var(--text-bright);
   margin: 0;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--graphite) 50%, transparent);
 }
 
 /* --- Toolbar under banner (blur strip over same hero bg) --- */
@@ -2250,11 +2247,11 @@ body.client .content > .main:has(#view-library.active) {
   flex-shrink: 0;
   box-sizing: border-box;
   /* frosted glass over the shared banner image */
-  background: rgba(18, 17, 14, 0.45);
+  background: color-mix(in srgb, var(--graphite) 45%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid rgba(255,255,255,0.06);
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+  border-top: 1px solid color-mix(in srgb, var(--chrome) 6%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--chrome) 4%, transparent);
 }
 .hp-toolbar-spacer { flex: 1; }
 
@@ -2273,9 +2270,9 @@ body.client .content > .main:has(#view-library.active) {
   min-height: 36px !important;
   padding: 0 14px !important;
   border-radius: 10px !important;
-  border: 1px solid rgba(255,255,255,0.1) !important;
-  background: rgba(255,255,255,0.06) !important;
-  color: rgba(255,255,255,0.92) !important;
+  border: 1px solid color-mix(in srgb, var(--chrome) 10%, transparent) !important;
+  background: color-mix(in srgb, var(--chrome) 6%, transparent) !important;
+  color: color-mix(in srgb, var(--chrome) 92%, transparent) !important;
   font-family: inherit !important;
   font-size: 0.85rem !important;
   font-weight: 500 !important;
@@ -2294,9 +2291,9 @@ body.client .content > .main:has(#view-library.active) {
 .hp-btn-edit:hover,
 .hp-friend-actions .hp-btn-edit:hover,
 .hp-toolbar .hp-btn-edit:hover {
-  background: rgba(255,255,255,0.12) !important;
-  border-color: rgba(255,255,255,0.16) !important;
-  color: #fff !important;
+  background: color-mix(in srgb, var(--chrome) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--chrome) 16%, transparent) !important;
+  color: var(--chrome) !important;
 }
 
 /* Primary-ish: принять / написать — чуть светлее, как акцент действия */
@@ -2304,8 +2301,8 @@ body.client .content > .main:has(#view-library.active) {
 #hp-accept-friend,
 #hp-msg-friend,
 #hp-add-friend {
-  background: rgba(232, 228, 220, 0.92) !important;
-  color: #1a1814 !important;
+  background: color-mix(in srgb, var(--chrome) 92%, transparent) !important;
+  color: var(--graphite) !important;
   border-color: transparent !important;
   font-weight: 600 !important;
 }
@@ -2313,8 +2310,8 @@ body.client .content > .main:has(#view-library.active) {
 #hp-accept-friend:hover,
 #hp-msg-friend:hover,
 #hp-add-friend:hover {
-  background: #fff !important;
-  color: #1a1814 !important;
+  background: var(--chrome) !important;
+  color: var(--graphite) !important;
 }
 
 /* Danger: выйти / удалить / отклонить — glass + red, не плоский кирпич */
@@ -2322,18 +2319,18 @@ body.client .content > .main:has(#view-library.active) {
 #hp-remove-friend,
 #hp-decline-friend,
 #hp-cancel-friend {
-  background: rgba(194, 59, 46, 0.18) !important;
-  border: 1px solid rgba(194, 59, 46, 0.4) !important;
-  color: #ffb4aa !important;
+  background: color-mix(in srgb, var(--rust) 18%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--rust) 40%, transparent) !important;
+  color: var(--rust-light) !important;
   font-weight: 500 !important;
 }
 .hp-btn-logout:hover,
 #hp-remove-friend:hover,
 #hp-decline-friend:hover,
 #hp-cancel-friend:hover {
-  background: rgba(194, 59, 46, 0.32) !important;
-  border-color: rgba(220, 80, 65, 0.55) !important;
-  color: #ffd0c8 !important;
+  background: color-mix(in srgb, var(--rust) 32%, transparent) !important;
+  border-color: color-mix(in srgb, var(--rust) 55%, transparent) !important;
+  color: var(--chrome) !important;
 }
 
 .hp-friend-actions {
@@ -2514,8 +2511,8 @@ body.client .hp-toolbar {
 }
 .hp-game-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255,255,255,0.12);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  border-color: color-mix(in srgb, var(--chrome) 12%, transparent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--graphite) 35%, transparent);
 }
 
 .hp-game-card img {
@@ -2535,11 +2532,11 @@ body.client .hp-toolbar {
   height: 26px;
   padding: 0 8px;
   box-sizing: border-box;
-  background: rgba(0,0,0,0.6);
+  background: color-mix(in srgb, var(--graphite) 60%, transparent);
   border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--chrome);
   line-height: 1;
 }
 .hp-game-time svg {
@@ -2555,9 +2552,9 @@ body.client .hp-toolbar {
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  background: rgba(0,0,0,0.6);
+  background: color-mix(in srgb, var(--graphite) 60%, transparent);
   border: none;
-  color: #fff;
+  color: var(--chrome);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2661,7 +2658,7 @@ body.client .hp-toolbar {
 
 .hp-stat {
   padding: 8px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid color-mix(in srgb, var(--chrome) 4%, transparent);
 }
 .hp-stat:last-child { border-bottom: none; }
 
@@ -2685,7 +2682,7 @@ body.client .hp-toolbar {
   font-weight: 400;
 }
 .hp-stat-value.hp-stat-yellow {
-  color: #e8c547;
+  color: var(--rust-light);
   font-size: 0.8rem;
   font-weight: 400;
 }
@@ -2740,7 +2737,7 @@ body.client .hp-toolbar {
   border-radius: 10px !important;
   border: 1px solid transparent !important;
   background: var(--ember) !important;
-  color: #12110e !important;
+  color: var(--graphite) !important;
   font-family: inherit !important;
   font-size: 0.85rem !important;
   font-weight: 600 !important;
@@ -2779,7 +2776,7 @@ body.client .hp-toolbar {
   transition: border-color 0.12s ease, transform 0.12s ease;
 }
 .hp-shot-card:hover {
-  border-color: rgba(255,255,255,0.18);
+  border-color: color-mix(in srgb, var(--chrome) 18%, transparent);
   transform: translateY(-1px);
 }
 .hp-shot-card img {
@@ -2872,7 +2869,7 @@ body.client .hp-toolbar {
 .hp-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.65);
+  background: color-mix(in srgb, var(--graphite) 65%, transparent);
   backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity 0.22s ease;
@@ -2885,10 +2882,10 @@ body.client .hp-toolbar {
   position: relative;
   width: 100%;
   max-width: 380px;
-  background: var(--bg-card, #1c1a17);
+  background: var(--bg-card, var(--graphite));
   border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--graphite) 55%, transparent);
   overflow: hidden;
   transform: translateY(12px) scale(0.97);
   opacity: 0;
@@ -2924,7 +2921,7 @@ body.client .hp-toolbar {
   line-height: 1;
 }
 .hp-modal-close:hover {
-  background: rgba(255,255,255,0.06);
+  background: color-mix(in srgb, var(--chrome) 6%, transparent);
   color: var(--text-bright);
 }
 
@@ -2949,11 +2946,11 @@ body.client .hp-toolbar {
   justify-content: center;
   font-size: 2.4rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--chrome);
   background: var(--bg-hover);
   background-size: cover;
   background-position: center;
-  border: 2px solid rgba(255,255,255,0.1);
+  border: 2px solid color-mix(in srgb, var(--chrome) 10%, transparent);
   overflow: hidden;
 }
 .hp-edit-avatar-btn {
@@ -2963,7 +2960,7 @@ body.client .hp-toolbar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 2px solid #1c1a17;
+  border: 2px solid var(--graphite);
   background: var(--bg-card);
   color: var(--text-bright);
   display: flex;
@@ -3012,14 +3009,14 @@ body.client .hp-toolbar {
   padding: 12px;
   border: none;
   border-radius: 10px;
-  background: #e8e4dc;
-  color: #1a1814;
+  background: var(--chrome);
+  color: var(--graphite);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
 }
-.hp-edit-save:hover { background: #f0ebe3; }
+.hp-edit-save:hover { background: var(--chrome); }
 .hp-edit-save:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -3055,7 +3052,7 @@ body.client .hp-toolbar {
   min-height: 140px;
   border-radius: 10px;
   overflow: hidden;
-  background: #0e0d0b;
+  background: var(--graphite);
   border: 1px solid var(--border);
   position: relative;
   cursor: grab;

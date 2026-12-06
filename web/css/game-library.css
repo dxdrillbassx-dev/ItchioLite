@@ -1,3 +1,44 @@
+:root{
+  --rust:#B7472A; --rust-light:#C9755F; --rust-dark:#893520;
+  --chrome:#BFC4C7; --chrome-light:#CFD3D5; --chrome-dark:#8F9395;
+  --graphite:#20252B; --graphite-light:#585C60; --graphite-dark:#181C20;
+
+  /* === СЛОИ — чтобы ничего не сливалось ===
+     страница: --graphite | глубокие панели/оверлеи: --graphite-dark
+     карточки: --graphite-light | текст: --chrome (приглушённый --chrome-dark)
+     акценты/кнопки: --rust (hover --rust-light) | hover поверхностей: --chrome-dark */
+  --bg: var(--graphite);
+  --bg-elevated: var(--graphite-dark);
+  --bg-card: var(--graphite-light);
+  --bg-hover: color-mix(in srgb, var(--chrome-dark) 25%, transparent);
+  --border: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --line: color-mix(in srgb, var(--chrome-dark) 30%, transparent);
+  --overlay: color-mix(in srgb, var(--graphite-dark) 70%, transparent);
+  --shadow: 0 8px 24px color-mix(in srgb, var(--graphite-dark) 60%, transparent);
+  --text: var(--chrome);
+  --text-bright: var(--chrome);
+  --text-muted: var(--chrome-dark);
+  --ink: var(--graphite);
+  --accent: var(--rust);
+  --accent-hover: var(--rust-light);
+  --price: var(--rust);
+  --cream: var(--chrome);
+  --ember: var(--rust);
+  --topbar-bg: var(--graphite-dark);
+  --sidebar-bg: var(--graphite-dark);
+  --radius: 8px;
+  --radius-xl: 12px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --hero-h: 320px;
+  --hero-h-sm: 220px;
+  --web-content-max: 1177px;
+}
+
+/* ==========================================================
+   ПАЛИТРА CATio — 9 цветов. Менять ТОЛЬКО здесь.
+   Все остальные цвета программы — производные var(--...)
+   ========================================================== */
+
 /* === game-library.css: game page classic, library, downloads, profile === */
 /* ===== СТРАНИЦА ИГРЫ (как на itch.io) ===== */
 .game-page { max-width: none; }
@@ -65,7 +106,7 @@
 
 .tag.genre {
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   font-weight: 700;
 }
 
@@ -77,9 +118,9 @@
   gap: 10px;
 }
 .game-buy-price { font-size: 1.35rem; font-weight: 800; }
-.game-buy-note { font-size: .82rem; color: #6fbf73; min-height: 1em; }
-.btn-buy.owned { background: #3e7d4e; }
-.btn-buy.owned:hover { background: #4a9160; }
+.game-buy-note { font-size: .82rem; color: var(--chrome); min-height: 1em; }
+.btn-buy.owned { background: var(--chrome-dark); }
+.btn-buy.owned:hover { background: var(--chrome-dark); }
 
 .game-rate-box {
   border-top: 1px solid var(--border);
@@ -144,7 +185,7 @@
   margin-top: 10px;
 }
 .comment-hint { font-size: .8rem; color: var(--text-muted); }
-.comment-error { color: #e0654a; font-size: .85rem; margin-top: 8px; }
+.comment-error { color: var(--rust-light); font-size: .85rem; margin-top: 8px; }
 .comment-login-note { color: var(--text-muted); margin-bottom: 18px; }
 
 .comments-list { display: flex; flex-direction: column; gap: 14px; }
@@ -166,7 +207,7 @@
   place-items: center;
   font-weight: 700;
   font-size: 1.05rem;
-  color: #12110e;
+  color: var(--graphite);
 }
 .comment-body { flex: 1; min-width: 0; }
 .comment-head { display: flex; align-items: baseline; gap: 10px; }
@@ -183,7 +224,7 @@
   border-radius: 6px;
   transition: color .15s, background .15s;
 }
-.comment-delete:hover { color: #e0654a; background: rgba(224,101,74,.12); }
+.comment-delete:hover { color: var(--rust-light); background: color-mix(in srgb, var(--rust-light) 12%, transparent); }
 .comment-text { margin-top: 4px; color: var(--text); font-size: .94rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
 
 /* ===== БИБЛИОТЕКА (как в Steam) ===== */
@@ -237,7 +278,7 @@
   transition: all .15s;
 }
 .lib-filter:hover { color: var(--text-bright); background: var(--bg-hover); }
-.lib-filter.active { color: #12110e; background: var(--accent); border-color: var(--accent); }
+.lib-filter.active { color: var(--graphite); background: var(--accent); border-color: var(--accent); }
 
 .library-list {
   flex: 1;
@@ -440,7 +481,7 @@
   padding: 16px 18px;
   margin-bottom: 12px;
 }
-.dl-item.active { border-color: rgba(239,91,44,.5); }
+.dl-item.active { border-color: color-mix(in srgb, var(--rust) 50%, transparent); }
 .dl-item.paused { opacity: .85; }
 .dl-item.queued { opacity: .7; }
 .dl-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
@@ -448,9 +489,9 @@
 .dl-meta { color: var(--text-muted); font-size: .82rem; margin-top: 2px; }
 .dl-status { font-size: .82rem; font-weight: 700; white-space: nowrap; padding-top: 2px; }
 .dl-status.downloading { color: var(--accent); }
-.dl-status.paused { color: #d8a03c; }
+.dl-status.paused { color: var(--rust); }
 .dl-status.queued { color: var(--text-muted); }
-.dl-status.error { color: #e0654a; }
+.dl-status.error { color: var(--rust-light); }
 
 .dl-bar {
   height: 8px;
@@ -607,7 +648,7 @@
   place-items: center;
   font-size: 2.2rem;
   background: var(--accent);
-  color: #12110e;
+  color: var(--graphite);
   transition: background .15s;
 }
 .settings-label { display: block; margin-bottom: 14px; }
@@ -640,13 +681,13 @@
   font-size: .92rem;
   font-weight: 700;
   color: var(--accent);
-  background: rgba(239,91,44,.1);
-  border: 1px solid rgba(239,91,44,.4);
+  background: color-mix(in srgb, var(--rust) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rust) 40%, transparent);
   border-radius: 10px;
   padding: 10px 0;
   cursor: pointer;
   transition: all .15s;
 }
-.btn-topup:hover { background: var(--accent); color: #12110e; }
+.btn-topup:hover { background: var(--accent); color: var(--graphite); }
 .btn-topup:disabled { opacity: .5; cursor: default; }
 

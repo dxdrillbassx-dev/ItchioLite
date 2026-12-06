@@ -113,7 +113,7 @@ window.openPubsListModal = async function openPubsListModal() {
     }
     list.innerHTML = pubs.map(p => `
       <button type="button" class="pubs-list-item" data-id="${p.id}" data-slug="${escapeHtml(p.slug || '')}">
-        <span class="pubs-list-av" style="${p.avatar_url ? `background-image:url('${escapeHtml(p.avatar_url)}')` : 'background:#ef5b2c'}">${p.avatar_url ? '' : escapeHtml((p.name || '?')[0])}</span>
+        <span class="pubs-list-av" style="${p.avatar_url ? `background-image:url('${escapeHtml(p.avatar_url)}')` : 'background:var(--rust)'}">${p.avatar_url ? '' : escapeHtml((p.name || '?')[0])}</span>
         <span class="pubs-list-info">
           <strong>${escapeHtml(p.name)}</strong>
           <em>${p.games_count || 0} игр · ${p.members_count || 0} уч. · ${p.my_role === 'owner' ? 'владелец' : 'участник'}</em>
@@ -204,7 +204,7 @@ async function searchPubMembers(q) {
     }
     box.innerHTML = users.map(u => `
       <button type="button" class="pub-member-opt" data-id="${u.id}" data-name="${escapeHtml(u.username)}">
-        <span class="pubs-list-av" style="${u.avatar_url ? `background-image:url('${escapeHtml(u.avatar_url)}')` : `background:${escapeHtml(u.avatar_color || '#ef5b2c')}`}">${u.avatar_url ? '' : escapeHtml((u.username||'?')[0])}</span>
+        <span class="pubs-list-av" style="${u.avatar_url ? `background-image:url('${escapeHtml(u.avatar_url)}')` : `background:${escapeHtml(u.avatar_color || 'var(--rust)')}`}">${u.avatar_url ? '' : escapeHtml((u.username||'?')[0])}</span>
         ${escapeHtml(u.username)}
       </button>`).join('');
     box.classList.remove('hidden');
@@ -949,7 +949,7 @@ async function openPublisherPage(id, slug) {
         av.textContent = '';
       } else {
         av.style.backgroundImage = '';
-        av.style.background = '#ef5b2c';
+        av.style.background = 'var(--rust)';
         av.textContent = (p.name || '?')[0];
       }
     }
@@ -975,7 +975,7 @@ async function openPublisherPage(id, slug) {
         if (avUrl && !/^https?:\/\//i.test(avUrl) && avUrl.charAt(0) !== '/') {
           avUrl = avUrl.replace(/^\.\//, '');
         }
-        const color = m.avatar_color || '#ef5b2c';
+        const color = m.avatar_color || '#B7472A';
         const letter = escapeHtml((m.username || m.avatar || '?').toString().slice(0, 1).toUpperCase());
         const role = m.role === 'owner' ? 'владелец' : 'участник';
         const avInner = avUrl
@@ -985,7 +985,7 @@ async function openPublisherPage(id, slug) {
           : letter;
         return '<div class="pub-member-row" data-username="' + escapeHtml(m.username || '') + '" data-id="' + m.id + '" role="button" tabindex="0">' +
           '<div class="pub-member-av" style="width:36px;height:36px;min-width:36px;min-height:36px;border-radius:10px;flex-shrink:0;'
-          + 'display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:#fff;'
+          + 'display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:var(--chrome);'
           + 'background:' + color + ';'
           + (avUrl ? ('background-image:url(' + JSON.stringify(avUrl) + ');background-size:cover;background-position:center;') : '')
           + '">' + avInner + '</div>' +
